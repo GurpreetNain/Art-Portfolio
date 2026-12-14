@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Doors from '../../components/Doors.astro';
+import { works, rooms, worksIn, roomHref } from '../../lib/works';
+const firstRoom = rooms.find((r) => worksIn(r).length);
+---
+
+<Base title="The Rooms" description={`Five rooms of paintings: swans, altitude, fragments, midnight lore and illusions. ${works.length} works in all.`}>
+  <Doors level={1} kicker={`${works.length} works in five rooms`} />
+  <section class="invite" style="margin-top:2svh">
+    <p class="kicker">Or begin at the beginning</p>
+    <p class="prose">The rooms are meant to be walked in order, from the swans to the illusions. Each painting lights up when you reach it; open any of them to stand closer.</p>
+    {firstRoom && <a class="button" href={roomHref(firstRoom)}>Enter Room {firstRoom.number}</a>}
+  </section>
+</Base>

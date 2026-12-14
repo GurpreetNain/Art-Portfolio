@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import site from '../../site.config.mjs';
+import substack from '../data/substack.json';
+
+const posts = substack.posts;
+---
+
+<Base
+  title="The Reading Room"
+  description={`Essays by ${site.name} on slowness, family, books and the cost of the rat race, from Substack.`}
+  ground="#16110d"
+  glow="#d8a466"
+>
+  <section class="reading">
+    <div class="reading__intro" data-ground="#16110d" data-glow="#d8a466">
+      <p class="kicker">Words</p>
+      <h1>The Reading Room</h1>
+      <p class="prose" style="font-size:var(--step-1)">
+        Some paintings start as sentences. These are the essays: on slowing down, on family and the quiet weight of tradition, on Kafka, and on the life between a lab bench and a canvas.
+      </p>
+    </div>
+
+    {posts.length ? (
+      <ul class="posts">
+        {posts.map((post) => <PostCard post={post} />)}
+      </ul>
+    ) : (
+      <p class="prose">The essays live on <a href={site.substack}>Substack</a>.</p>
+    )}
+  </section>
+
+  <section class="invite" aria-labelledby="letters" data-ground="#120e0b" data-glow="#d8a466">
+    <p class="kicker">Letters</p>
+    <h2 id="letters">If a painting stayed with you, the words might too.</h2>
+    <p class="prose">New essays arrive by email, free, whenever there is something worth saying. No schedule, no noise.</p>
+    <a class="button" href={`${site.substack.replace(/\/$/, '')}/subscribe`}>Subscribe on Substack</a>
+    <p class="mono" style="margin-top:1.6rem">Or simply <a href={site.substack}>read on Substack</a></p>
+  </section>
+</Base>

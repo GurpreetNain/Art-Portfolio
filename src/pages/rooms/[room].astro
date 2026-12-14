@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import LitWork from '../../components/LitWork.astro';
+import Ending from '../../components/Ending.astro';
+import { rooms, worksIn, palette, roomHref, type Room } from '../../lib/works';
+
+export function getStaticPaths() {
+  return rooms.filter((r) => worksIn(r).length).map((room) => ({ params: { room: room.slug }, props: { room } }));
+}
+
+const { room } = Astro.props as { room: Room };
+const ws = worksIn(room);
+const p0 = await palette(ws[0]);
+const open = rooms.filter((r) => worksIn(r).length);
+const next = open[open.indexOf(room) + 1];
+const nextCover = next ? await palette(worksIn(next)[0]) : undefined;
+---
+
+<Base
+  title={`${room.title}, Room ${room.number}`}
+  description={`${room.title}: ${ws.length} paintings by Gurpreet Nain. “${room.epigraph.replace(/\n/g, ' ')}”`}
+  image={`/og/${ws[0].slug}.jpg`}
+  imageAlt={ws[0].alt}
+  ground={p0.ground}
+  glow={p0.glow}
+>
+  <header class="room-head" data-ground={p0.ground} data-glow={p0.glow}>
+    <p class="kicker"><a href="/rooms/">Rooms</a> · {room.number} of {open.length}</p>
+    <h1>{room.title}</h1>
+    <p class="epigraph">{room.epigraph}</p>
+    {room.source && (
+      <p class="mono">— {room.source_url ? <a href={room.source_url}>{room.source.replace(/^from /, 'from ')}</a> : room.source}</p>
+    )}
+  </header>
+
+  <div class="walk">
+    {ws.map((w, i) => <LitWork work={w} eager={i === 0} />)}
+  </div>
+
+  {next ? (
+    <nav class="next-room" aria-label="Next room" data-ground={nextCover?.ground} data-glow={nextCover?.glow}>
+      <p class="kicker">You've reached the end of this room</p>
+      <a href={roomHref(next)}>
+        <span class="mono">Room {next.number}</span>
+        <span class="next-room__title">{next.title} <span aria-hidden="true">→</span></span>
+      </a>
+    </nav>
+  ) : (
+    <Ending />
+  )}
+</Base>
+
+<style>
+  .next-room { min-height: 70svh; display: grid; align-content: center; padding: 10svh var(--gutter); }
+  .next-room a { display: grid; gap: 0.6rem; margin-top: 2rem; text-decoration: none; width: fit-content; }
+  .next-room__title { font-family: var(--display); font-style: italic; font-size: var(--step-4); line-height: 1; }
+  .next-room a:hover .next-room__title { color: var(--glow); }
+  @media (max-width: 860px) {
+    .next-room { min-height: auto; padding: 6svh var(--gutter) 16svh; }
+  }
+</style>

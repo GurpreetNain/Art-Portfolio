@@ -1,0 +1,29 @@
+---
+import site from '../../site.config.mjs';
+---
+
+<dialog class="viewer" aria-label="Full-screen view">
+  <div class="viewer__stage">
+    <img class="viewer__img protect" alt="" draggable="false" decoding="async" />
+  </div>
+  {site.watermark && <p class="viewer__mark" aria-hidden="true">© {site.name}</p>}
+  <p class="viewer__hint mono" aria-hidden="true">
+    <span class="hint-touch">Pinch or double-tap to look closer · swipe for the next</span>
+    <span class="hint-mouse">Scroll or double-click to look closer · ← → to walk</span>
+  </p>
+  <div class="viewer__top">
+    <button class="viewer__close" data-act="close" type="button">Close</button>
+  </div>
+  <div class="viewer__ui">
+    <p class="viewer__title" aria-live="polite"></p>
+    <div class="viewer__controls">
+      <button type="button" data-act="prev" aria-label="Previous painting">←</button>
+      <button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" data-act="next" aria-label="Next painting">→</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  import '../scripts/viewer.ts';
+</script>

@@ -1,0 +1,37 @@
+---
+// The rooms, listed like a floor plan at a museum entrance.
+import { Picture } from 'astro:assets';
+import { rooms, worksIn, imageFor, roomHref } from '../lib/works';
+
+interface Props { heading?: string; level?: 1 | 2; kicker?: string }
+const { heading = 'The Rooms', level = 2, kicker = 'Five rooms, one walk' } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
+const list = rooms
+  .map((r) => {
+    const ws = worksIn(r);
+    const cover = ws.find((w) => w.featured) ?? ws[0];
+    return { room: r, count: ws.length, cover };
+  })
+  .filter((d) => d.count > 0);
+---
+
+<section class="doors" aria-labelledby="doors-title">
+  <p class="kicker">{kicker}</p>
+  <Heading id="doors-title" class="room-title" style="font-size:var(--step-4);font-style:italic;margin-top:.6rem">{heading}</Heading>
+  <ul class="doors__list">
+    {list.map(({ room, count, cover }) => (
+      <li class="door">
+        <a href={roomHref(room)}>
+          <span class="door__num" aria-hidden="true">{room.number}</span>
+          <span>
+            <span class="door__title">{room.title}</span>
+            <span class="door__count mono">{count} {count === 1 ? 'work' : 'works'}</span>
+          </span>
+          <span class="door__thumb protect" aria-hidden="true">
+            <Picture src={imageFor(cover.image)} alt="" widths={[200, 340]} sizes="(max-width: 700px) 22vw, 136px" formats={['avif']} fallbackFormat="webp" quality={72} loading="lazy" decoding="async" draggable="false" />
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

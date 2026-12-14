@@ -1,0 +1,47 @@
+---
+// One painting on the wall of a walk-through: dim until you arrive, then lit.
+import { Picture } from 'astro:assets';
+import { imageFor, palette, metaLine, workHref, paintingWidths, PAINTING_QUALITY, type Work } from '../lib/works';
+
+interface Props {
+  work: Work;
+  eager?: boolean;
+  kicker?: string;
+  level?: 2 | 3;
+}
+const { work, eager = false, kicker, level = 2 } = Astro.props;
+const p = await palette(work);
+const src = imageFor(work.image);
+const ratio = src.width / src.height;
+const widths = paintingWidths(src);
+const sizes = `(max-width: 860px) 90vw, min(64vw, ${Math.round(76 * ratio)}vh)`;
+const Heading = level === 2 ? 'h2' : 'h3';
+const meta = metaLine(work);
+---
+
+<section class="lit" data-ground={p.ground} data-glow={p.glow} style={`--item-glow:${p.glow}`}>
+  <div class="lit__inner">
+    <a class="lit__frame protect" href={workHref(work)} tabindex="-1">
+      <Picture
+        src={src}
+        alt={work.alt}
+        widths={widths}
+        sizes={sizes}
+        formats={['avif']}
+        fallbackFormat="webp"
+        quality={PAINTING_QUALITY}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+        decoding={eager ? 'sync' : 'async'}
+        draggable="false"
+        style={`background-image:url(${p.lqip});background-color:${p.swatches[0]}`}
+      />
+    </a>
+    <div class="lit__caption">
+      {kicker && <p class="kicker">{kicker}</p>}
+      <Heading class="lit__title"><a href={workHref(work)}>{work.title}</a></Heading>
+      {meta && <p class="lit__meta mono">{meta}</p>}
+      <a class="lit__more" href={workHref(work)} aria-hidden="true" tabindex="-1">Step closer →</a>
+    </div>
+  </div>
+</section>

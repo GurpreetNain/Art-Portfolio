@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import LitWork from '../components/LitWork.astro';
+import Doors from '../components/Doors.astro';
+import Ending from '../components/Ending.astro';
+import PostCard from '../components/PostCard.astro';
+import site from '../../site.config.mjs';
+import { featured, roomFor, palette } from '../lib/works';
+import { personLd } from '../lib/seo';
+import substack from '../data/substack.json';
+
+const first = featured[0];
+const p0 = first ? await palette(first) : undefined;
+const latest = substack.posts[0];
+const [given, ...rest] = site.name.split(' ');
+---
+
+<Base threshold ground={p0?.ground} glow={p0?.glow} jsonld={personLd}>
+  <section class="intro" data-ground={p0?.ground} data-glow={p0?.glow}>
+    <p class="kicker">Paintings · words · midnight lore</p>
+    <h1 class="intro__name">{given} <em>{rest.join(' ')}</em></h1>
+    <p class="intro__tag">{site.tagline}</p>
+    <p class="intro__hint mono"><span class="breath" aria-hidden="true"></span>Walk slowly. Each painting lights up as you reach it.</p>
+  </section>
+
+  <div class="walk">
+    {featured.map((w, i) => {
+      const r = roomFor(w);
+      return <LitWork work={w} eager={i === 0} kicker={r ? `Room ${r.number} · ${r.title}` : undefined} />;
+    })}
+  </div>
+
+  <Doors />
+
+  {latest && (
+    <section class="reading" aria-labelledby="latest-writing">
+      <p class="kicker" id="latest-writing">From the Reading Room</p>
+      <ul class="posts" style="margin-top:3rem">
+        <PostCard post={latest} level={3} />
+      </ul>
+      <p style="margin-top:3rem"><a class="link-mono" href="/reading-room/">All the writing <span aria-hidden="true">→</span></a></p>
+    </section>
+  )}
+
+  <Ending />
+</Base>

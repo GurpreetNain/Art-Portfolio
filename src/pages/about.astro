@@ -1,0 +1,44 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import site from '../../site.config.mjs';
+import { imageFor } from '../lib/works';
+import { personLd } from '../lib/seo';
+
+const portrait = imageFor('about-studio.jpg');
+---
+
+<Base title="About" description={`About ${site.name}: an engineer with a paintbrush, painting swans, mountains and crowds of faces in Mumbai.`} ground="#17110c" glow="#d9a25e" jsonld={personLd}>
+  <div class="page about">
+    <figure class="protect">
+      <Picture src={portrait} alt="Gurpreet, seen from behind, painting a tall canvas of line-drawn faces propped against a cream wall in warm lamplight." widths={[480, 720]} sizes="(max-width: 860px) 88vw, 26rem" formats={['avif']} fallbackFormat="webp" quality={78} loading="eager" draggable="false" />
+      <figcaption class="mono" style="margin-top:1rem">In the studio, painting <a href="/work/yin-yang-within/">Yin Yang Within</a></figcaption>
+    </figure>
+
+    <div>
+      <p class="kicker">About</p>
+      <h1>An engineer with a paintbrush</h1>
+      <div class="prose" style="font-size:var(--step-1)">
+        <p>I’m Gurpreet. I work on aerodynamics and flight control, and I keep a watercolour set in the drawer of my lab bench, next to the torque wrench and the calibration logs.</p>
+        <p>I grew up dreaming of cliffs and pine forests. I live in Mumbai, which, for someone who is decidedly not a sea person, is a daily act of gentle rebellion. So I paint mountains. And swans, and crowds of faces, and astronauts lost at sea.</p>
+        <p>I write, too, about slowing down, about family, about books, and about the real cost of the rat race. On Instagram I’m <a href={`https://www.instagram.com/${site.instagram}/`}>Skin Mosaic</a>, documenting the lore.</p>
+      </div>
+
+      <h2>In my own words</h2>
+      <p class="verse">Art is an escape from reality,
+A place where I’m free to be,
+Where my imagination takes flight,
+And my creativity shines bright.
+
+I continue to create,
+With every breath that I take,
+For art is not just a hobby,
+It’s an extension of me, my glory.</p>
+      <p class="mono">— from <a href="/work/brushstrokes-of-the-soul/">Brushstrokes of the Soul</a>, 2023</p>
+
+      <p style="margin-top:3.4rem" class="mono">
+        <a href="/rooms/">Walk the rooms</a> &nbsp;·&nbsp; <a href="/reading-room/">Read the essays</a> &nbsp;·&nbsp; <a href="/contact/">Write to me</a>
+      </p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,32 @@
+---
+import site from '../../site.config.mjs';
+
+const links = [
+  { href: '/rooms/', label: 'Rooms' },
+  { href: '/reading-room/', label: 'Reading Room' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  path === href || path === href.slice(0, -1) || (href === '/rooms/' && (path.startsWith('/rooms') || path.startsWith('/work')));
+---
+
+<header class="site-head">
+  <a class="site-head__name" href="/" aria-current={path === '/' ? 'page' : undefined}>{site.name}</a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      {links.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <details class="menu">
+    <summary aria-label="Open menu">Menu</summary>
+    <nav class="menu__panel" aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        {links.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+      <p class="mono">Tap “Menu” again to close</p>
+    </nav>
+  </details>
+</header>

@@ -1,0 +1,201 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Viewer from '../../components/Viewer.astro';
+import site from '../../../site.config.mjs';
+import substack from '../../data/substack.json';
+import {
+  works, roomFor, worksIn, imageFor, palette, viewerSrc, neighbours, metaLine, availability,
+  isVerse, roomHref, workHref, paintingWidths, PAINTING_QUALITY, type Work,
+} from '../../lib/works';
+import { artworkLd } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return works.map((work) => ({ params: { slug: work.slug }, props: { work } }));
+}
+
+const { work } = Astro.props as { work: Work };
+const room = roomFor(work);
+const p = await palette(work);
+const src = imageFor(work.image);
+const ratio = src.width / src.height;
+
+// The viewer lets you walk along the wall: every painting in this room.
+const wall = room ? worksIn(room) : [work];
+const sequence = await Promise.all(
+  wall.map(async (w) => ({ src: await viewerSrc(w.image), alt: w.alt, title: w.title, href: workHref(w) })),
+);
+const wallIndex = wall.indexOf(work);
+const big = sequence[wallIndex].src;
+
+const more = await Promise.all(
+  (work.more_images ?? []).map(async (m) => ({ ...m, img: imageFor(m.file), big: await viewerSrc(m.file) })),
+);
+
+let video: { src: string; poster: string; width: number; height: number } | undefined;
+if (work.studio_video) {
+  const poster = `/studio/${work.studio_video.replace(/\.[^.]+$/, '')}.jpg`;
+  const posterPath = path.join(process.cwd(), 'public', poster);
+  const dims = fs.existsSync(posterPath) ? await sharp(posterPath).metadata() : { width: 540, height: 960 };
+  video = { src: `/studio/${work.studio_video}`, poster, width: dims.width ?? 540, height: dims.height ?? 960 };
+}
+
+const { prev, next } = neighbours(work);
+const meta = metaLine(work);
+const avail = availability(work);
+const verse = work.note ? isVerse(work.note) : false;
+const paragraphs = work.note ? work.note.split(/\n\s*\n/) : [];
+const essay = work.related_substack_url
+  ? substack.posts.find((post) => post.url.replace(/\/$/, '') === work.related_substack_url.replace(/\/$/, ''))
+  : undefined;
+const description = `${work.title}${work.year ? ` (${work.year})` : ''}, a painting by ${site.name}. ${work.alt}`;
+const sizes = `(max-width: 860px) 92vw, min(78vw, ${Math.round(82 * ratio)}vh)`;
+const widths = paintingWidths(src);
+---
+
+<Base
+  title={work.title}
+  description={description}
+  image={`/og/${work.slug}.jpg`}
+  imageAlt={work.alt}
+  ground={p.ground}
+  glow={p.glow}
+  jsonld={artworkLd(work)}
+  type="article"
+>
+  <article class="work">
+    <section class="work__hero">
+      <button
+        class="work__frame protect"
+        type="button"
+        data-view-src={big}
+        data-view-group="room"
+        data-view-index={wallIndex}
+        data-view-title={work.title}
+        data-view-alt={work.alt}
+        aria-label={`Look closer at ${work.title} (opens a full-screen view)`}
+      >
+        <Picture
+          src={src}
+          alt={work.alt}
+          widths={widths}
+          sizes={sizes}
+          formats={['avif']}
+          fallbackFormat="webp"
+          quality={PAINTING_QUALITY}
+          loading="eager"
+          fetchpriority="high"
+          draggable="false"
+          style={`background-image:url(${p.lqip});background-color:${p.swatches[0]}`}
+        />
+      </button>
+    </section>
+
+    <div class:list={['work__body', { 'work__body--solo': !work.note && !work.related_substack_url }]}>
+      <header>
+        {room && <p class="kicker"><a href={roomHref(room)}>Room {room.number} · {room.title}</a></p>}
+        <h1 class="work__title">{work.title}</h1>
+        {meta && <p class="work__meta mono">{meta}</p>}
+        {avail && (
+          <p class="work__meta mono">
+            {avail}{avail === 'Available' && <> · <a href="/contact/">ask about it</a></>}
+          </p>
+        )}
+        <button
+          class="look"
+          type="button"
+          data-view-src={big}
+          data-view-group="room"
+          data-view-index={wallIndex}
+          data-view-title={work.title}
+          data-view-alt={work.alt}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+          Look closer
+        </button>
+        <ul class="swatches" aria-label="The colours of this painting">
+          {p.swatches.map((c) => <li style={`background:${c}`}><span class="visually-hidden">{c}</span></li>)}
+        </ul>
+      </header>
+
+      <div class="work__note" hidden={!work.note && !work.related_substack_url}>
+        {work.note && (verse ? <p class="verse">{work.note}</p> : paragraphs.map((t) => <p class="prose">{t}</p>))}
+        {work.related_substack_url && (
+          <a class="essay-link" href={work.related_substack_url}>
+            <span class="mono">Read the essay on Substack</span>
+            <span class="essay-link__title">{essay?.title ?? 'The essay'} <span aria-hidden="true">→</span></span>
+          </a>
+        )}
+      </div>
+    </div>
+
+    {more.length > 0 && (
+      <section class="work__more" aria-labelledby="around">
+        <p class="kicker">Around the painting</p>
+        <h2 id="around">In the room</h2>
+        <div class="more-grid">
+          {more.map((m, i) => (
+            <figure>
+              <button
+                class="protect"
+                type="button"
+                data-view-src={m.big}
+                data-view-group="more"
+                data-view-index={i}
+                data-view-title={`${work.title}${m.caption ? ` — ${m.caption}` : ''}`}
+                data-view-alt={m.alt}
+                aria-label={`Look closer: ${m.caption ?? m.alt}`}
+              >
+                <Picture src={m.img} alt={m.alt} widths={[400, 720, 1000].filter((w) => w < m.img.width).concat(Math.min(m.img.width, 1280))} sizes="(max-width: 860px) 80vw, 40vw" formats={['avif']} fallbackFormat="webp" quality={76} loading="lazy" decoding="async" draggable="false" />
+              </button>
+              {m.caption && <figcaption class="mono">{m.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {video && (
+      <section class="studio" aria-labelledby="process">
+        <p class="kicker">Process</p>
+        <h2 id="process">Watch it being made</h2>
+        <video controls preload="none" playsinline poster={video.poster} width={video.width} height={video.height} aria-label={`Studio footage: ${work.title} being painted`}>
+          <source src={video.src} type="video/mp4" />
+        </video>
+      </section>
+    )}
+
+    <nav class="work-nav" aria-label="More paintings">
+      <div>
+        {prev && (
+          <a href={workHref(prev)} rel="prev">
+            <span class="work-nav__label mono">← Previous</span>
+            <span class="work-nav__title">{prev.title}</span>
+          </a>
+        )}
+      </div>
+      <div class="work-nav__room">
+        {room && <a class="link-mono" href={roomHref(room)}>All of {room.title}</a>}
+      </div>
+      <div class="work-nav__next">
+        {next ? (
+          <a href={workHref(next)} rel="next">
+            <span class="work-nav__label mono">Next →</span>
+            <span class="work-nav__title">{next.title}</span>
+          </a>
+        ) : (
+          <a href="/reading-room/">
+            <span class="work-nav__label mono">That's every painting →</span>
+            <span class="work-nav__title">Now, the words</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  </article>
+
+  <script type="application/json" id="room-sequence" set:html={JSON.stringify(sequence)} />
+  <Viewer slot="after" />
+</Base>

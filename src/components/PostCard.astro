@@ -1,0 +1,25 @@
+---
+interface Post {
+  slug: string; title: string; subtitle: string; url: string; date: string; excerpt: string;
+  cover: { src: string; width: number; height: number } | null;
+}
+interface Props { post: Post; level?: 2 | 3 }
+const { post, level = 2 } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+const date = new Date(post.date);
+const nice = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const subtitleRepeats = post.subtitle && post.excerpt.startsWith(post.subtitle.slice(0, 40));
+---
+
+<li class="post">
+  <a class="post__cover" href={post.url} tabindex="-1" aria-hidden="true">
+    {post.cover && <img src={post.cover.src} width={post.cover.width} height={post.cover.height} alt="" loading="lazy" decoding="async" />}
+  </a>
+  <div>
+    <p class="mono"><time datetime={post.date}>{nice}</time></p>
+    <Heading><a href={post.url}>{post.title}</a></Heading>
+    {post.subtitle && !subtitleRepeats && <p class="post__subtitle">{post.subtitle}</p>}
+    <p class="post__excerpt">{post.excerpt}</p>
+    <a class="link-mono" href={post.url}>Read on Substack <span aria-hidden="true">→</span></a>
+  </div>
+</li>

@@ -1,0 +1,24 @@
+{
+  "name": "gurpreet-nain-portfolio",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "fetch-writing": "node scripts/fetch-substack.mjs",
+    "prebuild": "node scripts/fetch-substack.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "astro": "^6.4.8",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "rooms": [
+    {
+      "slug": "swans",
+      "title": "Swans",
+      "number": "I",
+      "epigraph": "Subconsciously, even while studying aircraft stuff, I was making birds with long wings, if that isn't a crossover, I don't know what is.",
+      "source": "from “Two Worlds Colliding”",
+      "source_url": "https://gurpreetnain.substack.com/p/two-worlds-colliding"
+    },
+    {
+      "slug": "altitude",
+      "title": "Altitude",
+      "number": "II",
+      "epigraph": "I grew up dreaming of cliffs and pine forests, of the way silence sounds when you’re high enough that the wind forgets to carry noise back down to you.",
+      "source": "from “Two Worlds Colliding”",
+      "source_url": "https://gurpreetnain.substack.com/p/two-worlds-colliding"
+    },
+    {
+      "slug": "fragments",
+      "title": "Fragments",
+      "number": "III",
+      "epigraph": "Through art, I find myself,\nAnd bring to life treasures once shelved.",
+      "source": "from “Brushstrokes of the Soul”, 2023",
+      "source_url": ""
+    },
+    {
+      "slug": "midnight-lore",
+      "title": "Midnight Lore",
+      "number": "IV",
+      "epigraph": "fu*k normal, I want magic.",
+      "source": "",
+      "source_url": ""
+    },
+    {
+      "slug": "illusions",
+      "title": "Illusions",
+      "number": "V",
+      "epigraph": "Where the rain makes the moments slow and deep.",
+      "source": "from “One Rainy Dusk”, 2023",
+      "source_url": ""
+    }
+  ]
+}

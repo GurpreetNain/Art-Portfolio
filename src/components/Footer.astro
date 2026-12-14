@@ -1,0 +1,13 @@
+---
+import site from '../../site.config.mjs';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-foot mono">
+  <p>© {year} {site.name}. All paintings © the artist.</p>
+  <ul>
+    <li><a href={`https://www.instagram.com/${site.instagram}/`} rel="me">Instagram</a></li>
+    <li><a href={site.substack} rel="me">Substack</a></li>
+    {site.email && <li><a href={`mailto:${site.email}`}>Email</a></li>}
+  </ul>
+</footer>
