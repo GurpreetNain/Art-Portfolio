@@ -189,7 +189,6 @@ html.threshold-done .threshold { display: none; }
   animation: breathe 4.6s var(--ease-breath) infinite;
 }
 @keyframes breathe { 0%, 100% { transform: scaleX(0.35); opacity: 0.5; } 50% { transform: scaleX(1); opacity: 1; } }
-
 /* ── A painting on the wall, lit as you arrive ──────────── */
 .walk { display: block; }
 .lit {
@@ -199,6 +198,7 @@ html.threshold-done .threshold { display: none; }
   display: grid;
   align-content: center;
   padding: 10svh var(--gutter);
+  overflow-x: clip;
 }
 .lit__inner {
   display: grid;
@@ -246,6 +246,10 @@ html.threshold-done .threshold { display: none; }
 .lit.is-captioned .lit__caption > :nth-child(2) { transition-delay: 0.15s; }
 .lit.is-captioned .lit__caption > :nth-child(3) { transition-delay: 0.3s; }
 .lit.is-captioned .lit__caption > :nth-child(4) { transition-delay: 0.45s; }
+/* Front page: every name stays readable, and brightens when its painting is lit */
+.walk--named .lit__caption > * { opacity: 0.78; transform: none; }
+.walk--named .lit.is-captioned .lit__caption > * { opacity: 1; }
+.home-room .room-head { padding-top: 16svh; padding-bottom: 0; }
 .lit__title { font-size: var(--step-3); font-style: italic; margin: 0.5rem 0 0.7rem; }
 .lit__title a { text-decoration: none; }
 .lit__meta { margin-bottom: 1.2rem; }
@@ -296,8 +300,10 @@ html:not(.js) .lit__caption > * { opacity: 1; transform: none; }
 .reading__intro h1 { font-size: var(--step-4); font-style: italic; margin: 0.6rem 0 1.6rem; }
 .posts { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(4rem, 10svh, 7rem); }
 .post { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 40rem); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
-.post__cover { aspect-ratio: 4 / 5; overflow: hidden; background: color-mix(in oklab, var(--glow) 14%, var(--ground)); }
-.post__cover img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8) saturate(0.85); transition: filter 1.2s var(--ease-breath); }
+.post__cover { display: block; overflow: hidden; }
+.post__cover:empty { aspect-ratio: 4 / 5; background: color-mix(in oklab, var(--glow) 14%, var(--ground)); }
+/* the whole cover, at its own shape: never cropped */
+.post__cover img { display: block; width: 100%; height: auto; filter: brightness(0.8) saturate(0.85); transition: filter 1.2s var(--ease-breath); }
 .post:hover .post__cover img, .post:focus-within .post__cover img { filter: none; }
 .post h2, .post h3 { font-size: var(--step-3); font-style: italic; margin: 0.4rem 0 1rem; }
 .post h2 a, .post h3 a { text-decoration: none; }
@@ -305,7 +311,7 @@ html:not(.js) .lit__caption > * { opacity: 1; transform: none; }
 .post__subtitle { font-style: italic; font-size: var(--step-1); margin-bottom: 0.8rem; }
 @media (max-width: 700px) {
   .post { grid-template-columns: 1fr; }
-  .post__cover { max-width: 16rem; aspect-ratio: 4 / 3; }
+  .post__cover { max-width: 16rem; }
 }
 
 .invite {
@@ -328,7 +334,7 @@ html:not(.js) .lit__caption > * { opacity: 1; transform: none; }
 .link-mono { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.15em; text-transform: uppercase; }
 
 /* ── Painting page ──────────────────────────────────────── */
-.work__hero { min-height: calc(100svh - 5.5rem); display: grid; place-items: center; padding: 2svh var(--gutter) 6svh; }
+.work__hero { min-height: calc(100svh - 5.5rem); display: grid; place-items: center; padding: 2svh var(--gutter) 6svh; overflow-x: clip; }
 .work__frame { position: relative; display: block; cursor: zoom-in; isolation: isolate; }
 .work__frame::before {
   content: ''; position: absolute; inset: -20% -24%; z-index: -1;

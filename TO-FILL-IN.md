@@ -1,4 +1,4 @@
-# What only you can fill in
+﻿# What only you can fill in
 
 The site is complete and works as it stands. Everything below is a gap I
 couldn't fill honestly from your Instagram, Wix site and Substack. Each item
@@ -17,15 +17,15 @@ builds.
 
 ## 2. The facts about each painting (`artworks.json`)
 
-None of the 33 works has a **medium**, **dimensions** or **availability** yet.
+None of the 29 works has a **medium**, **dimensions** or **availability** yet.
 Only the six works with Wix poems have a **year** (2023). Blank fields simply
 don't appear on the page, so fill in whatever you know, whenever you like.
 
 ```json
 "year": "2024",
 "medium": "Acrylic on canvas",
-"dimensions": "60 × 90 cm",
-"available": "yes"          ← "yes", "no", "sold", or leave "" to say nothing
+"dimensions": "60 Ã— 90 cm",
+"available": "yes"          â† "yes", "no", "sold", or leave "" to say nothing
 ```
 
 ## 3. Titles I made up (please confirm or rename)
@@ -36,11 +36,11 @@ slug is the web address, so changing it breaks links people have shared.
 
 | Room | Working titles |
 |---|---|
-| I · Swans | Still Water · Swan on Gold · Migration · Migration, After Dark · Swans on Amber · Bending to Drink |
-| II · Altitude | The Ridge · Prayer Flags · Red Peak, Blue Sea · The Horizon Pretends |
-| III · Fragments | Faces in Coffee · Faces in Indigo · Three Heads · Theory |
-| IV · Midnight Lore | Astronaut in the Ocean · Phoenix · Phoenix, Diving · Jellyfish · Two Whales · The Sky Is a Sea |
-| V · Illusions | Dusk Boulevard · Gold, Sitting · From My Window · Still Life with Bottles |
+| I Â· Swans | Still Water Â· Swan on Gold Â· Migration |
+| II Â· Altitude | The Ridge Â· Prayer Flags Â· Red Peak, Blue Sea Â· The Horizon Pretends |
+| III Â· Fragments | Faces in Coffee Â· Faces in Indigo Â· Three Heads Â· Theory |
+| IV Â· Midnight Lore | Astronaut in the Ocean Â· Phoenix Â· Jellyfish Â· Two Whales Â· The Sky Is a Sea |
+| V Â· Illusions | Dusk Boulevard Â· Gold, Sitting Â· From My Window Â· Still Life with Bottles |
 
 Also check:
 - **Two Worlds Colliding** is the name of your essay. I gave the same name to

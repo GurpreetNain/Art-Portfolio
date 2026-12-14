@@ -1,16 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import LitWork from '../components/LitWork.astro';
-import Doors from '../components/Doors.astro';
 import Ending from '../components/Ending.astro';
 import PostCard from '../components/PostCard.astro';
 import site from '../../site.config.mjs';
-import { featured, roomFor, palette } from '../lib/works';
+import { rooms, works, worksIn, palette } from '../lib/works';
 import { personLd } from '../lib/seo';
 import substack from '../data/substack.json';
 
-const first = featured[0];
-const p0 = first ? await palette(first) : undefined;
+// Every room, in order, with its paintings. Each painting lights up as you
+// reach it and the whole page takes on its colours.
+const hung = await Promise.all(
+  rooms
+    .map((room) => ({ room, list: worksIn(room) }))
+    .filter(({ list }) => list.length)
+    .map(async ({ room, list }) => ({ room, list, cover: await palette(list[0]) })),
+);
+const p0 = hung[0]?.cover;
 const latest = substack.posts[0];
 const [given, ...rest] = site.name.split(' ');
 ---
@@ -20,17 +26,23 @@ const [given, ...rest] = site.name.split(' ');
     <p class="kicker">Paintings · words · midnight lore</p>
     <h1 class="intro__name">{given} <em>{rest.join(' ')}</em></h1>
     <p class="intro__tag">{site.tagline}</p>
-    <p class="intro__hint mono"><span class="breath" aria-hidden="true"></span>Walk slowly. Each painting lights up as you reach it.</p>
+    <p class="intro__hint mono"><span class="breath" aria-hidden="true"></span>{works.length} paintings in {hung.length} rooms. Walk slowly; each one lights up as you reach it.</p>
   </section>
 
-  <div class="walk">
-    {featured.map((w, i) => {
-      const r = roomFor(w);
-      return <LitWork work={w} eager={i === 0} kicker={r ? `Room ${r.number} · ${r.title}` : undefined} />;
-    })}
-  </div>
-
-  <Doors />
+  {hung.map(({ room, list, cover }, r) => (
+    <section class="home-room" aria-labelledby={`room-${room.slug}`}>
+      <header class="room-head" data-ground={cover.ground} data-glow={cover.glow}>
+        <p class="kicker">Room {room.number} · {list.length} works</p>
+        <h2 id={`room-${room.slug}`}>{room.title}</h2>
+        <p class="epigraph">{room.epigraph}</p>
+      </header>
+      <div class="walk walk--named">
+        {list.map((w, i) => (
+          <LitWork work={w} level={3} eager={r === 0 && i === 0} kicker={`Room ${room.number} · ${room.title}`} />
+        ))}
+      </div>
+    </section>
+  ))}
 
   {latest && (
     <section class="reading" aria-labelledby="latest-writing">
