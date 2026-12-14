@@ -7,14 +7,18 @@
       "medium": "",
       "dimensions": "",
       "series": "swans",
-      "note": "",
+      "note": "One swan, and a pond that has decided not to move. I painted the water slower than anything else on the canvas, layer over layer of rust and moss and dark, until the stillness felt earned. Some days I want to be the swan. Most days I want to be the water.",
       "related_substack_url": "",
       "available": "",
       "featured": true,
       "image": "still-water.jpg",
       "alt": "A white swan glides across a dark, still pond. The water and air around it dissolve into dense, scraped layers of amber, rust and moss green, with the weave of the canvas showing through.",
       "more_images": [
-        { "file": "still-water--room.jpg", "caption": "In the studio, evening light", "alt": "The swan painting photographed in evening light, a faint rainbow arc falling across it." }
+        {
+          "file": "still-water--room.jpg",
+          "caption": "In the studio, evening light",
+          "alt": "The swan painting photographed in evening light, a faint rainbow arc falling across it."
+        }
       ],
       "studio_video": "still-water.mp4"
     },
@@ -25,14 +29,18 @@
       "medium": "",
       "dimensions": "",
       "series": "swans",
-      "note": "",
+      "note": "A dark swan drifting on a field of red, held up by a cloud of gold leaf. I wanted it to look like a memory you keep polishing: the bird stays the same, the gold around it grows a little brighter every time you go back.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
       "image": "gold-leaf-swan.jpg",
       "alt": "A deep blue swan, its feathers built up in thick ridges of paint, floats on a torn patch of gold leaf laid over a flat field of red.",
       "more_images": [
-        { "file": "gold-leaf-swan--room.jpg", "caption": "Under the red lamp", "alt": "The blue swan under a red light, the gold leaf glowing and the swan turned to silhouette." }
+        {
+          "file": "gold-leaf-swan--room.jpg",
+          "caption": "Under the red lamp",
+          "alt": "The blue swan under a red light, the gold leaf glowing and the swan turned to silhouette."
+        }
       ],
       "studio_video": "gold-leaf-swan.mp4"
     },
@@ -43,16 +51,28 @@
       "medium": "",
       "dimensions": "",
       "series": "swans",
-      "note": "",
+      "note": "Six swans, one direction, no map. I painted them while studying how things fly, wings, lift, the arithmetic of staying up, and somehow they arrived here instead, on marigold paper dusted with gold. Engineers call it a flight path. Birds just call it going home.",
       "related_substack_url": "",
       "available": "",
       "featured": true,
       "image": "migration.jpg",
       "alt": "Six white swans in flight cross a glowing marigold ground, their wings drawn in pale, feathery strokes, with soft drifts of gold dust along the edges.",
       "more_images": [
-        { "file": "migration-after-dark.jpg", "caption": "The whole scroll, after dark", "alt": "The full length of the tall, narrow swan scroll photographed at night, its orange glowing deeper and redder out of the dark." },
-        { "file": "swans-on-amber.jpg", "caption": "Detail", "alt": "Close detail of the scroll: white swans wheel upward with necks stretched, between sharp vertical shards of gold glitter." },
-        { "file": "migration-after-dark--room.jpg", "caption": "In the room", "alt": "The swan scroll hanging in a dark room beside a laptop showing a photograph of it." }
+        {
+          "file": "migration-after-dark.jpg",
+          "caption": "The whole scroll, after dark",
+          "alt": "The full length of the tall, narrow swan scroll photographed at night, its orange glowing deeper and redder out of the dark."
+        },
+        {
+          "file": "swans-on-amber.jpg",
+          "caption": "Detail",
+          "alt": "Close detail of the scroll: white swans wheel upward with necks stretched, between sharp vertical shards of gold glitter."
+        },
+        {
+          "file": "migration-after-dark--room.jpg",
+          "caption": "In the room",
+          "alt": "The swan scroll hanging in a dark room beside a laptop showing a photograph of it."
+        }
       ],
       "studio_video": "migration-after-dark.mp4"
     },
@@ -79,15 +99,23 @@
       "medium": "",
       "dimensions": "",
       "series": "altitude",
-      "note": "",
+      "note": "A ridge at the edge of night, the rock still warm with the last of the light. I grew up dreaming of places like this, where the air thins and the noise gives up following you. If I can’t be on the mountain, I can at least be in front of one.",
       "related_substack_url": "",
       "available": "",
       "featured": true,
       "image": "the-ridge.jpg",
       "alt": "A mountain ridge cuts diagonally across a tall canvas: thick palette-knife impasto in orange, red and cream climbs against a deep ultramarine night sky, its texture caught in raking evening sunlight.",
       "more_images": [
-        { "file": "the-ridge--detail.jpg", "caption": "Detail", "alt": "Close-up of the ridge: ultramarine sky, black-and-white peaks, and ridged orange and cream impasto." },
-        { "file": "the-ridge--room.jpg", "caption": "By lamplight", "alt": "The ridge painting behind a lit lamp and a candle, at night." }
+        {
+          "file": "the-ridge--detail.jpg",
+          "caption": "Detail",
+          "alt": "Close-up of the ridge: ultramarine sky, black-and-white peaks, and ridged orange and cream impasto."
+        },
+        {
+          "file": "the-ridge--room.jpg",
+          "caption": "By lamplight",
+          "alt": "The ridge painting behind a lit lamp and a candle, at night."
+        }
       ],
       "studio_video": "the-ridge.mp4"
     },
@@ -98,7 +126,7 @@
       "medium": "",
       "dimensions": "",
       "series": "altitude",
-      "note": "",
+      "note": "Snow on the peaks, colour on the line. Prayer flags don’t ask for anything loudly; they let the wind carry their words for them, a little at a time. I like to think a few of mine went up the valley with them.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
@@ -130,14 +158,18 @@
       "medium": "",
       "dimensions": "",
       "series": "altitude",
-      "note": "",
+      "note": "A mountain that wandered into the ocean and refused to leave. The mountains and the sea are the two halves of me that never agree, so here they share one frame: a red summit, and all that blue holding it up.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
       "image": "red-peak-blue-sea.jpg",
       "alt": "A small rust-red mountain peak rises from a wide, deep blue sea under a pale, cloudy sky, on a tall narrow canvas where the water fills most of the height.",
       "more_images": [
-        { "file": "red-peak-blue-sea--room.jpg", "caption": "Under the red lamp", "alt": "The red peak painting under a red lamp, with blue hydrangeas in front of it." }
+        {
+          "file": "red-peak-blue-sea--room.jpg",
+          "caption": "Under the red lamp",
+          "alt": "The red peak painting under a red lamp, with blue hydrangeas in front of it."
+        }
       ],
       "studio_video": ""
     },
@@ -164,15 +196,23 @@
       "medium": "",
       "dimensions": "",
       "series": "fragments",
-      "note": "",
+      "note": "Dozens of faces drawn in one restless line, light on one side and shadow on the other, all of them me on some day or other. The curve through the middle is the yin yang that keeps them from arguing too loudly. Balance isn’t calm. It’s every face being allowed to stay.",
       "related_substack_url": "",
       "available": "",
       "featured": true,
       "image": "yin-yang-within.jpg",
       "alt": "A tall canvas crowded with line-drawn faces in cobalt blue, yellow, pink and red on raw brown linen. Over them curves a single sculpted comma of thick white paint, like half of a yin-yang.",
       "more_images": [
-        { "file": "yin-yang-within--detail.jpg", "caption": "Detail", "alt": "Close-up of the thick white comma of paint, its surface swirled and ridged, over painted faces." },
-        { "file": "yin-yang-within--room.jpg", "caption": "In the room", "alt": "The faces canvas leaning against a cream wall." }
+        {
+          "file": "yin-yang-within--detail.jpg",
+          "caption": "Detail",
+          "alt": "Close-up of the thick white comma of paint, its surface swirled and ridged, over painted faces."
+        },
+        {
+          "file": "yin-yang-within--room.jpg",
+          "caption": "In the room",
+          "alt": "The faces canvas leaning against a cream wall."
+        }
       ],
       "studio_video": "yin-yang-within.mp4"
     },
@@ -183,14 +223,18 @@
       "medium": "",
       "dimensions": "",
       "series": "fragments",
-      "note": "",
+      "note": "Faces drawn in a single line, splashed in coffee tones, each one leaning into the next. They are the voices you carry around without noticing: the ones who taught you, doubted you, stayed. Crowded, a little messy, and impossible to tell apart once they’re part of you.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
       "image": "faces-in-coffee.jpg",
       "alt": "A cluster of interlocking faces drawn in a single blue ink line, with wide eyes, floats inside splashes and rings of coffee stain on cream paper.",
       "more_images": [
-        { "file": "faces-in-coffee--room.jpg", "caption": "By lamplight", "alt": "The coffee faces drawing in a black frame, beside a pleated lamp." }
+        {
+          "file": "faces-in-coffee--room.jpg",
+          "caption": "By lamplight",
+          "alt": "The coffee faces drawing in a black frame, beside a pleated lamp."
+        }
       ],
       "studio_video": ""
     },
@@ -201,7 +245,7 @@
       "medium": "",
       "dimensions": "",
       "series": "fragments",
-      "note": "",
+      "note": "The same crowd of faces, after midnight. In indigo they go quiet and luminous, like thoughts that only show up when the room is dark and everyone else is asleep. This is where the midnight lore begins.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
@@ -217,7 +261,7 @@
       "medium": "",
       "dimensions": "",
       "series": "fragments",
-      "note": "",
+      "note": "Three faces sharing one neck: who I am, who I’m expected to be, and who I’m becoming. They don’t always agree, but they’ve learned to hold one head up together.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
@@ -249,7 +293,7 @@
       "medium": "",
       "dimensions": "",
       "series": "fragments",
-      "note": "Art to me is like breathing,\nAn essential part of my being,\nA language that I fluently speak,\nA canvas where I paint my mystique.\n\nEvery brushstroke a new thought,\nEach color a feeling sought,\nA world entirely my own,\nWhere I feel complete, not alone.",
+      "note": "Art to me is like breathing,\nAn essential part of my being,\nA language that I fluently speak,\nA canvas where I paint my mystique.\n\nEvery brushstroke a new thought,\nEach color a feeling sought,\nA world entirely my own,\nWhere I feel complete, not alone.\n\nArt is an escape from reality,\nA place where I’m free to be,\nWhere my imagination takes flight,\nAnd my creativity shines bright.\n\nA journey of self-discovery,\nA reflection of my innermost mystery,\nThrough art, I find myself,\nAnd bring to life treasures once shelved.\n\nI continue to create,\nWith every breath that I take,\nFor art is not just a hobby,\nIt’s an extension of me, my glory.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
@@ -265,7 +309,7 @@
       "medium": "",
       "dimensions": "",
       "series": "fragments",
-      "note": "",
+      "note": "Equations in the corner, a compass in the middle, constellations stitched across a face that’s still working it out. This is what the inside of my head looks like on a good day: science and wonder taking notes on the same page, neither willing to give the other the last word.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
@@ -281,14 +325,18 @@
       "medium": "",
       "dimensions": "",
       "series": "midnight-lore",
-      "note": "",
+      "note": "An astronaut drifting through a sea of blue that could be space or could be water; from far enough away they look the same. Some days I feel exactly like this: suited up for a world I wasn’t built for, floating anyway, and finding it strangely beautiful.",
       "related_substack_url": "",
       "available": "",
       "featured": true,
       "image": "astronaut-in-the-ocean.jpg",
       "alt": "A white astronaut drifts upright through deep blue water speckled with white flecks like stars or bubbles, painted so loosely that the suit seems to dissolve at its edges.",
       "more_images": [
-        { "file": "astronaut-in-the-ocean--room.jpg", "caption": "Under the red lamp", "alt": "The astronaut photographed under warm red light, which turns its blues to copper." }
+        {
+          "file": "astronaut-in-the-ocean--room.jpg",
+          "caption": "Under the red lamp",
+          "alt": "The astronaut photographed under warm red light, which turns its blues to copper."
+        }
       ],
       "studio_video": ""
     },
@@ -299,7 +347,7 @@
       "medium": "",
       "dimensions": "",
       "series": "midnight-lore",
-      "note": "",
+      "note": "One wing of fire, one wing of water. Everyone talks about the phoenix rising from the ashes; nobody mentions that it has to learn to carry both elements at once. This one is still learning, and so am I.",
       "related_substack_url": "",
       "available": "",
       "featured": true,
@@ -315,7 +363,7 @@
       "medium": "",
       "dimensions": "",
       "series": "midnight-lore",
-      "note": "",
+      "note": "Two jellyfish drifting in borrowed light, no bones, no hurry, trailing every colour they own behind them. They don’t fight the current; they just glow wherever it takes them. I’m trying to learn that.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
@@ -331,7 +379,7 @@
       "medium": "",
       "dimensions": "",
       "series": "midnight-lore",
-      "note": "",
+      "note": "A mother and her calf, diving through a sea drawn one wave at a time. I spent hours on those lines, red, blue, red, blue, until the paper felt like water. The ocean is enormous; the only thing that makes it feel small is not being alone in it.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
@@ -347,7 +395,7 @@
       "medium": "",
       "dimensions": "",
       "series": "midnight-lore",
-      "note": "",
+      "note": "Somewhere the sky turned into an ocean and nobody told the fish. Starfish hang like constellations, a turtle swims through the clouds, and a lone figure walks the edge of a world that has quietly flipped. Fu*k normal; I want magic.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
@@ -370,7 +418,11 @@
       "image": "black-golden-grey.jpg",
       "alt": "Four figures walk away down a grey, rain-washed street: one in white, one in black, two in coats of gold leaf. A gold shape drips from the top of the canvas.",
       "more_images": [
-        { "file": "black-golden-grey--room.jpg", "caption": "By candlelight", "alt": "The four figures painting in an ornate gold frame on a red patterned rug, beside a lit candle." }
+        {
+          "file": "black-golden-grey--room.jpg",
+          "caption": "By candlelight",
+          "alt": "The four figures painting in an ornate gold frame on a red patterned rug, beside a lit candle."
+        }
       ],
       "studio_video": "black-golden-grey.mp4"
     },
@@ -388,7 +440,11 @@
       "image": "the-crimson-escape.jpg",
       "alt": "A woman in a sweeping red dress spins among tall, dripping black silhouettes, her dress flecked with gold and a red scarf flying out behind her.",
       "more_images": [
-        { "file": "the-crimson-escape--poem.jpg", "caption": "The poem, by hand", "alt": "The poem ‘The Crimson Escape’ handwritten in black ink on cream paper, with red paint smeared beneath it." }
+        {
+          "file": "the-crimson-escape--poem.jpg",
+          "caption": "The poem, by hand",
+          "alt": "The poem ‘The Crimson Escape’ handwritten in black ink on cream paper, with red paint smeared beneath it."
+        }
       ],
       "studio_video": ""
     },
@@ -415,7 +471,7 @@
       "medium": "",
       "dimensions": "",
       "series": "illusions",
-      "note": "",
+      "note": "The hour when the street lamps come on before the sky has finished burning. A car crosses the reflection, palms turn to silhouettes, and the whole boulevard looks like it’s melting into the light. Dusk is the only time a city goes quiet enough to be painted.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
@@ -431,7 +487,7 @@
       "medium": "",
       "dimensions": "",
       "series": "illusions",
-      "note": "",
+      "note": "A figure sitting alone, dissolving into gold. Stillness can look like doing nothing. I think it’s the bravest kind of rest: sitting with yourself long enough for the light to find you.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
@@ -463,14 +519,18 @@
       "medium": "",
       "dimensions": "",
       "series": "illusions",
-      "note": "",
+      "note": "The view from my window: buildings stacked like sentences, rooftops in yellow and teal, a slice of the city that never stops talking. I painted it on a day I couldn’t go out, which is how most of my faraway places get painted too.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
       "image": "from-my-window.jpg",
       "alt": "A sketchbook painting of a city view: tall yellow towers under a teal sky, green trees, and grey rooftops with dark water tanks below.",
       "more_images": [
-        { "file": "from-my-window--room.jpg", "caption": "At the window", "alt": "The sketchbook propped on a window sill in front of the real view: towers and rooftops seen through window grilles." }
+        {
+          "file": "from-my-window--room.jpg",
+          "caption": "At the window",
+          "alt": "The sketchbook propped on a window sill in front of the real view: towers and rooftops seen through window grilles."
+        }
       ],
       "studio_video": ""
     },
@@ -481,7 +541,7 @@
       "medium": "",
       "dimensions": "",
       "series": "illusions",
-      "note": "",
+      "note": "A glass, two bottles and a tray, drawn in quick, unbothered lines. Some nights don’t need a story; they just need a table, a little colour, and someone to remember it was good.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
