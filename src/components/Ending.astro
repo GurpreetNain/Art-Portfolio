@@ -1,17 +1,30 @@
 ---
 // The end of the walk: the room goes dark, one line of writing stays lit.
+// Any paint names in the line are tinted in their own colour.
 import site from '../../site.config.mjs';
+
+const paints: Record<string, string> = {
+  'cadmium yellow': '#f6c431',
+  'quinacridone rose': '#e8508a',
+};
+const pattern = new RegExp(`(${Object.keys(paints).join('|')})`, 'gi');
+const parts = site.closingLine.split(pattern).map((text: string) => ({
+  text,
+  colour: paints[text.toLowerCase()],
+}));
 ---
 
 <section class="ending" data-ground="#090706" data-glow="#c98a4b" aria-label="Before you go">
-  <div class="ending__ember" aria-hidden="true"></div>
-  <blockquote>
-    <p>{site.closingLine}</p>
-    <cite class="mono">— from <a href={`${site.substack}/p/two-worlds-colliding`}>Two Worlds Colliding</a></cite>
-  </blockquote>
-  <ul class="ending__ways">
-    <li><a href="/reading-room/">Read what I write</a></li>
-    <li><a href={`https://www.instagram.com/${site.instagram}/`}>Follow the lore</a></li>
-    <li><a href="/contact/">Write to me</a></li>
-  </ul>
+  <div class="ending__inner">
+    <div class="ending__ember" aria-hidden="true"></div>
+    <blockquote>
+      <p>{parts.map((p) => (p.colour ? <span class="paint" style={`--paint:${p.colour}`}>{p.text}</span> : p.text))}</p>
+      <cite class="mono">— from <a href={`${site.substack}/p/two-worlds-colliding`}>Two Worlds Colliding</a></cite>
+    </blockquote>
+    <ul class="ending__ways">
+      <li><a href="/reading-room/">Read what I write</a></li>
+      <li><a href={`https://www.instagram.com/${site.instagram}/`}>Follow the lore</a></li>
+      <li><a href="/contact/">Write to me</a></li>
+    </ul>
+  </div>
 </section>

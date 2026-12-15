@@ -420,15 +420,16 @@ html:not(.js) .work__frame img { filter: none; }
   display: grid;
   align-content: center;
   justify-items: center;
-  text-align: center;
   padding: 16svh var(--gutter);
 }
-.ending__ember { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--glow); box-shadow: 0 0 2.5rem 0.9rem color-mix(in oklab, var(--glow) 40%, transparent); margin-bottom: 4rem; animation: ember 5s var(--ease-breath) infinite; }
+.ending__inner { width: min(100%, 38rem); }
+.ending__ember { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--glow); box-shadow: 0 0 2.5rem 0.9rem color-mix(in oklab, var(--glow) 40%, transparent); margin: 0 0 3.2rem 0.1rem; animation: ember 5s var(--ease-breath) infinite; }
 @keyframes ember { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-.ending blockquote { margin: 0; max-width: 30ch; }
-.ending blockquote p { font-family: var(--display); font-style: italic; font-weight: 300; font-size: var(--step-3); line-height: 1.22; }
+.ending blockquote { margin: 0; padding-left: clamp(1.1rem, 0.8rem + 1.2vw, 1.8rem); border-left: 1px solid color-mix(in oklab, var(--glow) 70%, transparent); }
+.ending blockquote p { font-family: var(--text); font-style: normal; font-weight: 400; font-size: clamp(1.22rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.55; letter-spacing: -0.005em; color: var(--paper); text-wrap: pretty; max-width: 34ch; }
+.ending .paint { color: var(--paint); font-style: italic; white-space: nowrap; }
 .ending cite { display: block; margin-top: 1.6rem; font-style: normal; }
-.ending__ways { list-style: none; padding: 0; margin: 5rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 2.6rem; }
+.ending__ways { list-style: none; padding: 0; margin: 4.5rem 0 0; display: flex; flex-wrap: wrap; gap: 1.2rem 2.6rem; }
 .ending__ways a { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.15em; text-transform: uppercase; }
 
 /* ── Footer ─────────────────────────────────────────────── */
