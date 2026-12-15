@@ -15,7 +15,7 @@ builds.
 
 ## 2. The facts about each painting (`artworks.json`)
 
-None of the 29 works has a **medium**, **dimensions** or **availability** yet.
+None of the 45 works has a **medium**, **dimensions** or **availability** yet.
 Only the six works with Wix poems have a **year** (2023). Blank fields simply
 don't appear on the page, so fill in whatever you know, whenever you like.
 
@@ -94,3 +94,9 @@ So the rooms hold only your own compositions, I didn't include:
 - duplicate photos of the same painting
 
 Any of these can be added the same way as a new painting (see the README).
+
+## New paintings added (working titles, change any you like)
+
+Crimson Flight · Ember Mountain · The Embrace · The Face in Yellow · Man with a Glass · The Offering · Rose on the Bench · A Star Is Born · The Butterfly and the Wave · Fly · Under the Arches · Where the River Rests · A Roof at Golden Hour · The Patient Horse · Silverstone · Sun and Moon
+
+Ember Mountain and The Embrace were taken from Instagram screenshots, so they're lower resolution. Send the original photos to sharpen them.
