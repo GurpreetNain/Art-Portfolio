@@ -126,6 +126,45 @@ html.has-split .room-split { opacity: 1; }
 html[data-effect='sunrise'] .room-rays { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .room-rays::before, .room-rays::after { animation: none; } }
 
+/* Ripples: golden rings spreading slowly over dark water, as if a swan were gliding
+   through the room (e.g. Swan on Gold). Rings are flattened ellipses for a water-surface
+   perspective; each grows and fades on a loop, staggered. Transform and opacity only. */
+.room-ripples {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0;
+  transition: opacity calc(var(--ambient) * 1.6) var(--ease-breath);
+  background:
+    radial-gradient(70% 34% at 50% 74%, rgb(226 176 96 / 0.12), transparent 70%),
+    linear-gradient(to top, rgb(214 164 84 / 0.07), transparent 45%);
+}
+.room-ripples i {
+  position: absolute; left: 50%; top: 74%;
+  width: 150vmax; height: 44vmax; margin: -22vmax 0 0 -75vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 76%, rgb(236 192 112 / 0.12) 80%, transparent 84%, rgb(240 200 120 / 0.22) 90%, rgb(255 224 156 / 0.36) 93.5%, rgb(240 196 112 / 0.14) 96.5%, transparent 99%);
+  filter: blur(2px);
+  opacity: 0; transform: scale(0.08);
+  animation: ripple 16s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+  animation-play-state: paused;
+}
+.room-ripples i:nth-child(2) { animation-delay: -4s; }
+.room-ripples i:nth-child(3) { animation-delay: -8s; }
+.room-ripples i:nth-child(4) { animation-delay: -12s; }
+@keyframes ripple {
+  0% { opacity: 0; transform: scale(0.08); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1); }
+}
+html[data-effect='ripples'] .room-ripples { opacity: 1; }
+html[data-effect='ripples'] .room-ripples i { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) {
+  .room-ripples i { animation: none; opacity: 0.5; }
+  .room-ripples i:nth-child(1) { transform: scale(0.25); }
+  .room-ripples i:nth-child(2) { transform: scale(0.45); }
+  .room-ripples i:nth-child(3) { transform: scale(0.68); }
+  .room-ripples i:nth-child(4) { transform: scale(0.92); opacity: 0.25; }
+}
+
 /* The room: a faint lamp pool, plaster grain and a vignette — all behind the art. */
 .room-light {
   position: fixed;

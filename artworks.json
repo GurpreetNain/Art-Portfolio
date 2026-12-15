@@ -42,7 +42,8 @@
           "alt": "The blue swan under a red light, the gold leaf glowing and the swan turned to silhouette."
         }
       ],
-      "studio_video": "gold-leaf-swan.mp4"
+      "studio_video": "gold-leaf-swan.mp4",
+      "effect": "ripples"
     },
     {
       "slug": "migration",
