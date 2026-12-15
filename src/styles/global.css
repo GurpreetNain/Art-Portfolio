@@ -77,6 +77,23 @@ body {
 }
 html.has-split .room-split { opacity: 1; }
 
+/* Horizon: a thin ember line drawn across the room at the painting's own horizon, passing
+   behind the peak (e.g. Red Peak, Blue Sea). It grows outward from the painting once lit.
+   --horizon is how far down the painting the line sits. */
+:is(.lit, .work)[data-effect='horizon'] :is(.lit__frame, .work__frame)::after {
+  content: '';
+  position: absolute; z-index: -1; pointer-events: none;
+  left: -150vw; right: -150vw; top: var(--horizon, 37%); height: 26px; margin-top: -13px;
+  background:
+    linear-gradient(90deg, transparent 30%, rgb(255 96 44 / 0.5) 42%, rgb(255 128 64 / 0.95) 50%, rgb(255 96 44 / 0.5) 58%, transparent 70%) center / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent 32%, rgb(232 70 30 / 0.22) 44%, rgb(255 110 50 / 0.32) 50%, rgb(232 70 30 / 0.22) 56%, transparent 68%) center / 100% 100% no-repeat;
+  -webkit-mask: linear-gradient(transparent, #000 50%, transparent);
+          mask: linear-gradient(transparent, #000 50%, transparent);
+  opacity: 0; transform: scaleX(0.2);
+  transition: opacity 2.2s var(--ease-breath), transform 3.2s var(--ease-breath);
+}
+:is(.lit.is-lit, .work.is-lit)[data-effect='horizon'] :is(.lit__frame, .work__frame)::after { opacity: 1; transform: none; }
+
 /* Sunrise: morning light over a peak (e.g. The Ridge). The sun sits just past the left edge;
    a few wide, soft beams of uneven width reach into the room through a warm haze, like
    first light on Annapurna. Fades in while the painting is lit; the beams drift and breathe
