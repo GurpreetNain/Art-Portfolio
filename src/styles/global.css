@@ -182,6 +182,65 @@ html[data-effect='ripples'] .room-ripples i { animation-play-state: running; }
   .room-ripples i:nth-child(4) { transform: scale(0.92); opacity: 0.25; }
 }
 
+/* Warmth: for The Embrace. Two soft amber lights slowly circle each other, like two people
+   holding on, while a faint glow beats twice and rests, like a heartbeat heard up close.
+   Transform and opacity only; paused unless the painting is lit. */
+.room-warmth {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0;
+  transition: opacity calc(var(--ambient) * 1.6) var(--ease-breath);
+}
+.room-warmth::before {
+  content: ''; position: absolute; left: 50%; top: 48%;
+  width: 130vmax; height: 130vmax; margin: -65vmax 0 0 -65vmax;
+  background: radial-gradient(circle, rgb(255 178 72 / 0.2), rgb(214 120 34 / 0.09) 30%, transparent 58%);
+  animation: heartbeat 4.6s ease-in-out infinite; animation-play-state: paused;
+}
+.room-warmth i {
+  position: absolute; left: 50%; top: 48%;
+  width: 64vmax; height: 64vmax; margin: -32vmax 0 0 -32vmax;
+  border-radius: 50%;
+  animation: hold 34s linear infinite; animation-play-state: paused;
+}
+.room-warmth i:nth-child(1) { background: radial-gradient(circle, rgb(255 190 90 / 0.26), rgb(240 150 50 / 0.08) 40%, transparent 66%); }
+.room-warmth i:nth-child(2) { background: radial-gradient(circle, rgb(255 226 170 / 0.16), rgb(200 120 60 / 0.06) 40%, transparent 66%); animation-delay: -17s; }
+@keyframes hold {
+  from { transform: rotate(0deg) translateX(11vmax) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(11vmax) rotate(-360deg); }
+}
+@keyframes heartbeat {
+  0%, 44%, 100% { transform: scale(1); opacity: 0.6; }
+  9% { transform: scale(1.07); opacity: 1; }
+  17% { transform: scale(1.01); opacity: 0.72; }
+  26% { transform: scale(1.05); opacity: 0.92; }
+}
+/* …and two arcs of golden light wrapped around the painting itself, like a pair of arms,
+   turning very slowly. They close in gently once the painting is lit. */
+:is(.lit, .work)[data-effect='embrace'] :is(.lit__frame, .work__frame)::after {
+  content: '';
+  position: absolute; z-index: -1; pointer-events: none;
+  left: 50%; top: 50%; width: 132%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 88%, rgb(255 196 96 / 0.18) 91.5%, rgb(255 214 140 / 0.6) 94.5%, rgb(240 160 60 / 0.22) 97%, transparent 99.5%);
+  -webkit-mask: conic-gradient(transparent 0deg 18deg, #000 60deg 128deg, transparent 168deg 198deg, #000 240deg 308deg, transparent 348deg);
+          mask: conic-gradient(transparent 0deg 18deg, #000 60deg 128deg, transparent 168deg 198deg, #000 240deg 308deg, transparent 348deg);
+  filter: blur(2px) drop-shadow(0 0 14px rgb(255 170 60 / 0.45));
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.14) rotate(0deg);
+  transition: opacity 2.6s var(--ease-breath);
+  animation: arms 70s linear infinite; animation-play-state: paused;
+}
+:is(.lit.is-lit, .work.is-lit)[data-effect='embrace'] :is(.lit__frame, .work__frame)::after { opacity: 1; animation-play-state: running; }
+@keyframes arms {
+  0% { transform: translate(-50%, -50%) scale(1.14) rotate(0deg); }
+  6% { transform: translate(-50%, -50%) scale(1) rotate(20deg); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) { :is(.lit, .work)[data-effect='embrace'] :is(.lit__frame, .work__frame)::after { animation: none; transform: translate(-50%, -50%); } }
+html[data-effect='embrace'] .room-warmth { opacity: 1; }
+html[data-effect='embrace'] .room-warmth::before, html[data-effect='embrace'] .room-warmth i { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .room-warmth::before, .room-warmth i { animation: none; } .room-warmth i:nth-child(1) { transform: translateX(-8vmax); } .room-warmth i:nth-child(2) { transform: translateX(8vmax); } }
+
 /* The room: a faint lamp pool, plaster grain and a vignette — all behind the art. */
 .room-light {
   position: fixed;

@@ -351,7 +351,8 @@
       "image": "the-embrace.jpg",
       "alt": "Two figures in a close embrace painted in sweeping strokes of amber, cream and black; a pale head bows into a darker shoulder as an arm wraps around.",
       "more_images": [],
-      "studio_video": ""
+      "studio_video": "",
+      "effect": "embrace"
     },
     {
       "slug": "the-face-in-yellow",
@@ -398,38 +399,6 @@
       "featured": false,
       "image": "the-offering.jpg",
       "alt": "In a sketchbook, a pale yellow hand-like form rises from an open box beneath a heavy, dark-red draped shape, set between bands of ochre and bright red.",
-      "more_images": [],
-      "studio_video": ""
-    },
-    {
-      "slug": "rose-on-the-bench",
-      "title": "Rose on the Bench",
-      "year": "",
-      "medium": "",
-      "dimensions": "",
-      "series": "fragments",
-      "note": "A bloom too big for its corner, leaning on something old and grey. It felt like the right amount of drama for a sketchbook page.",
-      "related_substack_url": "",
-      "available": "",
-      "featured": false,
-      "image": "rose-on-the-bench.jpg",
-      "alt": "A sketchbook painting in ochre, red and grey: a weathered bench or ledge in the foreground and a large, dark crimson bloom pressing in from the right.",
-      "more_images": [],
-      "studio_video": ""
-    },
-    {
-      "slug": "a-star-is-born",
-      "title": "A Star Is Born",
-      "year": "",
-      "medium": "",
-      "dimensions": "",
-      "series": "fragments",
-      "note": "For the film that wouldn’t leave me alone. Two people, one song, and every colour I had, because that’s how it felt to watch.",
-      "related_substack_url": "",
-      "available": "",
-      "featured": false,
-      "image": "a-star-is-born.jpg",
-      "alt": "Two figures, a long-haired man playing guitar and a smiling woman leaning on his shoulder, painted in thick bursts of green, orange, blue and red, with the words A Star Is Born in gold.",
       "more_images": [],
       "studio_video": ""
     },
@@ -698,22 +667,6 @@
       "featured": false,
       "image": "still-life-with-bottles.jpg",
       "alt": "A quick, gestural still life in coloured lines: a wine glass and three bottles in green, orange and yellow on a tray, on a loosely drawn orange table.",
-      "more_images": [],
-      "studio_video": ""
-    },
-    {
-      "slug": "under-the-arches",
-      "title": "Under the Arches",
-      "year": "",
-      "medium": "",
-      "dimensions": "",
-      "series": "illusions",
-      "note": "Painted on my lap with a ukulele for company. Arches, water, and the reflections doing their quiet trick of making everything look twice as lovely.",
-      "related_substack_url": "",
-      "available": "",
-      "featured": false,
-      "image": "under-the-arches.jpg",
-      "alt": "A watercolour of a bridge with three red arches over still water, framed by green trees and a dark trunk on the right, the reflections soft and pink.",
       "more_images": [],
       "studio_video": ""
     },
