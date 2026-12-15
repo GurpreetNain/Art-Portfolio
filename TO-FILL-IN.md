@@ -12,6 +12,7 @@ builds.
 - [ ] **`email`**: the address you want people to write to. While it's blank
       the Contact page shows only Instagram and Substack.
 - [x] **`url`**: set to `https://gurpreetnain.com`.
+- [ ] **Publishing**: move the site to Vercel at gurpreetnain.com (README, sections 3 and 5, and DEPLOYING.md).
 
 ## 2. The facts about each painting (`artworks.json`)
 

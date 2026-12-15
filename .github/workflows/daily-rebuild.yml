@@ -1,12 +1,11 @@
-# Checks Substack every morning and rebuilds the site only when a new essay has
-# appeared, so the Reading Room stays current without spending build minutes
+# Checks Substack every morning and asks Vercel to rebuild the site only when a new
+# essay has appeared, so the Reading Room stays current without spending deployments
 # on days when nothing changed. Running it by hand (Actions → Daily rebuild →
 # Run workflow) always rebuilds.
 #
-# Setup (once): in Netlify go to Site configuration → Build & deploy → Build hooks,
-# create a hook, copy its URL, then in GitHub go to Settings → Secrets and variables
-# → Actions → New repository secret, name it DEPLOY_HOOK_URL and paste the URL.
-# (On Vercel: Settings → Git → Deploy Hooks gives you the same kind of URL.)
+# Setup (once): in Vercel open the project → Settings → Git → Deploy Hooks, create a
+# hook for the branch "main", copy its URL, then in GitHub go to Settings → Secrets and
+# variables → Actions → New repository secret, name it DEPLOY_HOOK_URL and paste the URL.
 name: Daily rebuild
 
 on:
@@ -29,7 +28,7 @@ jobs:
         if: github.event_name == 'schedule'
         run: node scripts/needs-rebuild.mjs
 
-      - name: Ask the host to rebuild the site
+      - name: Ask Vercel to rebuild the site
         if: github.event_name != 'schedule' || steps.check.outputs.changed == 'true'
         env:
           HOOK: ${{ secrets.DEPLOY_HOOK_URL }}

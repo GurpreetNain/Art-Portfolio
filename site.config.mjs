@@ -14,8 +14,7 @@ export default {
   description:
     'Paintings and writing by Gurpreet Nain: swans, mountains, crowds of faces and midnight lore, painted in Mumbai by an engineer with a paintbrush.',
 
-  // The web address of the site once it is live. Change this after your first deploy
-  // (e.g. 'https://gurpreetnain.com'). No slash at the end.
+  // The web address of the site (your custom domain on Vercel). No slash at the end.
   url: 'https://gurpreetnain.com',
 
   // Where people can find you. Leave email empty ('') to hide it.
