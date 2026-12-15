@@ -19,7 +19,7 @@ const Heading = level === 2 ? 'h2' : 'h3';
 const meta = metaLine(work);
 ---
 
-<section class="lit" data-ground={p.ground} data-glow={p.glow} style={`--item-glow:${p.glow}`}>
+<section class="lit" data-ground={p.ground} data-glow={p.glow} data-split={work.backdrop?.join(',')} style={`--item-glow:${p.glow}`}>
   <div class="lit__inner">
     <a class="lit__frame protect" href={workHref(work)} tabindex="-1">
       <Picture

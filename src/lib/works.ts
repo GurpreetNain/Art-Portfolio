@@ -21,6 +21,8 @@ export interface Work {
   alt: string;
   more_images?: MoreImage[];
   studio_video?: string;
+  /** Optional two-colour room for this painting: [left, right]. */
+  backdrop?: string[];
 }
 export interface Room {
   slug: string;

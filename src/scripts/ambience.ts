@@ -2,9 +2,18 @@
 // colours, and reveals its title only once you pause in front of it.
 const root = document.documentElement;
 
-function setRoom(ground?: string, glow?: string) {
+function setRoom(ground?: string, glow?: string, split?: string) {
   if (ground) root.style.setProperty('--ground', ground);
   if (glow) root.style.setProperty('--glow', glow);
+  // Some paintings ask for a two-colour room (left, right).
+  const [left, right] = (split ?? '').split(',');
+  if (left && right) {
+    root.style.setProperty('--split-l', left);
+    root.style.setProperty('--split-r', right);
+    root.classList.add('has-split');
+  } else {
+    root.classList.remove('has-split');
+  }
 }
 
 const zones = [...document.querySelectorAll<HTMLElement>('[data-ground]')];
@@ -43,7 +52,7 @@ if (zones.length && 'IntersectionObserver' in window) {
       for (const [el, v] of visible) if (v > score) { best = el; score = v; }
       if (best && best !== active) {
         active = best;
-        setRoom(best.dataset.ground, best.dataset.glow);
+        setRoom(best.dataset.ground, best.dataset.glow, best.dataset.split);
       }
     },
     { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
@@ -74,7 +83,10 @@ if (ending) {
 const work = document.querySelector<HTMLElement>('.work');
 if (work) {
   const img = work.querySelector<HTMLImageElement>('.work__frame img');
-  const on = () => requestAnimationFrame(() => setTimeout(() => work.classList.add('is-lit'), 120));
+  const on = () => requestAnimationFrame(() => setTimeout(() => {
+    work.classList.add('is-lit');
+    if (work.dataset.split) setRoom(undefined, undefined, work.dataset.split);
+  }, 120));
   if (!img || img.complete) on();
   else { img.addEventListener('load', on, { once: true }); img.addEventListener('error', on, { once: true }); }
 }

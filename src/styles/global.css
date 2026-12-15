@@ -65,6 +65,18 @@ body {
   overflow-x: clip;
 }
 
+/* A two-colour room, for paintings that split in half (e.g. Phoenix: fire / water).
+   Fades in while such a painting is lit; the two sides blend in OKLab so there's no seam. */
+@property --split-l { syntax: '<color>'; inherits: true; initial-value: #14100d; }
+@property --split-r { syntax: '<color>'; inherits: true; initial-value: #14100d; }
+.room-split {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg in oklab, var(--split-l) 0%, var(--split-l) 18%, var(--split-r) 82%, var(--split-r) 100%);
+  transition: opacity calc(var(--ambient) * 1.1) var(--ease-breath), --split-l var(--ambient) var(--ease-breath), --split-r var(--ambient) var(--ease-breath);
+}
+html.has-split .room-split { opacity: 1; }
+
 /* The room: a faint lamp pool, plaster grain and a vignette — all behind the art. */
 .room-light {
   position: fixed;

@@ -354,7 +354,11 @@
       "image": "phoenix.jpg",
       "alt": "A phoenix with one wing of fire and one of water: flame reds and oranges on the left, cobalt and turquoise spattered with white on the right, meeting at its raised head.",
       "more_images": [],
-      "studio_video": ""
+      "studio_video": "",
+      "backdrop": [
+        "#6e2a0e",
+        "#123a82"
+      ]
     },
     {
       "slug": "jellyfish",
