@@ -97,6 +97,6 @@ Any of these can be added the same way as a new painting (see the README).
 
 ## New paintings added (working titles, change any you like)
 
-Ember Mountain · The Embrace · The Face in Yellow · Man with a Glass · The Offering · The Butterfly and the Wave · Fly · Where the River Rests · A Roof at Golden Hour · The Patient Horse · Silverstone · Sun and Moon
+Ember Mountain · The Embrace · The Face in Yellow · Man with a Glass · The Offering · The Butterfly and the Wave · Fly · Where the River Rests · A Roof at Golden Hour · Divine · Silverstone · Sun and Moon
 
 Ember Mountain and The Embrace were taken from Instagram screenshots, so they're lower resolution. Send the original photos to sharpen them.
