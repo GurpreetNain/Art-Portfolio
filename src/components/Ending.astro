@@ -1,6 +1,6 @@
 ---
-// The end of the walk: the room goes dark, one line of writing stays lit.
-// Any paint names in the line are tinted in their own colour.
+// The end of the walk: the room goes dark, then a lamp comes on over one line
+// of writing and lights it word by word. Paint names glow in their own colour.
 import site from '../../site.config.mjs';
 
 const paints: Record<string, string> = {
@@ -8,17 +8,35 @@ const paints: Record<string, string> = {
   'quinacridone rose': '#e8508a',
 };
 const pattern = new RegExp(`(${Object.keys(paints).join('|')})`, 'gi');
-const parts = site.closingLine.split(pattern).map((text: string) => ({
-  text,
-  colour: paints[text.toLowerCase()],
-}));
+let i = 0;
+const words = site.closingLine
+  .split(pattern)
+  .filter(Boolean)
+  .flatMap((chunk: string) => {
+    const colour = paints[chunk.toLowerCase()];
+    return chunk
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((text: string) => ({ text, colour, i: i++ }));
+  });
 ---
 
 <section class="ending" data-ground="#090706" data-glow="#c98a4b" aria-label="Before you go">
   <div class="ending__inner">
+    <div class="ending__lamp" aria-hidden="true"></div>
     <div class="ending__ember" aria-hidden="true"></div>
     <blockquote>
-      <p>{parts.map((p) => (p.colour ? <span class="paint" style={`--paint:${p.colour}`}>{p.text}</span> : p.text))}</p>
+      <p>
+        <span class="visually-hidden">{site.closingLine}</span>
+        {words.map((w) => (
+          <>
+            <span
+              class:list={['word', w.colour && 'paint']}
+              style={`--i:${w.i}${w.colour ? `;--paint:${w.colour}` : ''}`}
+              aria-hidden="true">{w.text}</span>{' '}
+          </>
+        ))}
+      </p>
       <cite class="mono">— from <a href={`${site.substack}/p/two-worlds-colliding`}>Two Worlds Colliding</a></cite>
     </blockquote>
     <ul class="ending__ways">

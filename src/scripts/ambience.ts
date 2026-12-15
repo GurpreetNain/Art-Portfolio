@@ -51,6 +51,25 @@ if (zones.length && 'IntersectionObserver' in window) {
   zones.forEach((z) => io.observe(z));
 }
 
+// The ending: a lamp comes on over the closing line once you've arrived at it.
+const ending = document.querySelector<HTMLElement>('.ending');
+if (ending) {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    ending.classList.add('is-lit');
+  } else {
+    const lampObserver = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          ending.classList.add('is-lit');
+          lampObserver.disconnect();
+        }
+      },
+      { threshold: 0.45 },
+    );
+    lampObserver.observe(ending.querySelector('blockquote') ?? ending);
+  }
+}
+
 // A painting page: the lamp comes on once the painting has loaded.
 const work = document.querySelector<HTMLElement>('.work');
 if (work) {
