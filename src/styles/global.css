@@ -423,14 +423,22 @@ html:not(.js) .work__frame img { filter: none; }
   padding: 16svh var(--gutter);
   overflow: clip; /* keep the lamp's glow inside the section */
 }
-.ending__inner { position: relative; width: min(100%, 38rem); isolation: isolate; }
+.ending__inner { position: relative; width: min(100%, 46rem); isolation: isolate; }
 .ending__ember { position: relative; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--glow); box-shadow: 0 0 2.5rem 0.9rem color-mix(in oklab, var(--glow) 40%, transparent); margin: 0 0 3.2rem 0.1rem; animation: ember 5s var(--ease-breath) infinite; }
 @keyframes ember { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 .ending blockquote { position: relative; margin: 0; padding-left: clamp(1.1rem, 0.8rem + 1.2vw, 1.8rem); }
 /* the thin warm rule beside the quote */
 .ending blockquote::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: color-mix(in oklab, var(--glow) 70%, transparent); transform-origin: top; }
-.ending blockquote p { font-family: var(--text); font-style: normal; font-weight: 400; font-size: clamp(1.22rem, 1.05rem + 0.9vw, 1.7rem); line-height: 1.55; letter-spacing: -0.005em; color: var(--paper); text-wrap: pretty; max-width: 34ch; }
-.ending .paint { color: var(--paint); font-style: italic; white-space: nowrap; }
+.ending blockquote p {
+  font-family: 'Bodoni Moda Variable', 'Bodoni 72', Didot, 'Times New Roman', serif;
+  font-optical-sizing: auto;
+  font-style: normal; font-weight: 400;
+  font-size: clamp(1.2rem, 1.02rem + 1vw, 1.85rem);
+  line-height: 1.62; letter-spacing: 0.012em;
+  color: var(--paper); max-width: 42ch;
+  text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty;
+}
+.ending .paint { color: var(--paint); font-style: italic; }
 .ending cite { display: block; margin-top: 1.6rem; font-style: normal; }
 
 /* ── The lamp: as you arrive, it comes on and lights the line word by word ── */

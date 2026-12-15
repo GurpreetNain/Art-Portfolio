@@ -2,6 +2,9 @@
 // The end of the walk: the room goes dark, then a lamp comes on over one line
 // of writing and lights it word by word. Paint names glow in their own colour.
 import site from '../../site.config.mjs';
+// A high-contrast didone (the Vogue / Dior kind of serif), only for this line.
+import '@fontsource-variable/bodoni-moda/opsz.css';
+import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 
 const paints: Record<string, string> = {
   'cadmium yellow': '#f6c431',
@@ -26,17 +29,9 @@ const words = site.closingLine
     <div class="ending__lamp" aria-hidden="true"></div>
     <div class="ending__ember" aria-hidden="true"></div>
     <blockquote>
-      <p>
-        <span class="visually-hidden">{site.closingLine}</span>
-        {words.map((w) => (
-          <>
-            <span
-              class:list={['word', w.colour && 'paint']}
-              style={`--i:${w.i}${w.colour ? `;--paint:${w.colour}` : ''}`}
-              aria-hidden="true">{w.text}</span>{' '}
-          </>
-        ))}
-      </p>
+      {/* kept on one line: any whitespace after the last word would make the
+          browser stretch the final line when the text is justified */}
+      <p><span class="visually-hidden">{site.closingLine}</span>{words.map((w) => <Fragment><span class:list={['word', w.colour && 'paint']} style={`--i:${w.i}${w.colour ? `;--paint:${w.colour}` : ''}`} aria-hidden="true">{w.text}</span>{w.i < words.length - 1 ? ' ' : ''}</Fragment>)}</p>
       <cite class="mono">— from <a href={`${site.substack}/p/two-worlds-colliding`}>Two Worlds Colliding</a></cite>
     </blockquote>
     <ul class="ending__ways">
