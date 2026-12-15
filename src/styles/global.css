@@ -77,7 +77,7 @@ body {
 }
 html.has-split .room-split { opacity: 1; }
 
-/* Sunrise: morning light over a peak (e.g. The Ridge). A sun glow high on the right,
+/* Sunrise: morning light over a peak (e.g. The Ridge). A sun glow high on the left,
    rays fanning out from it and a warm alpenglow wash. Fades in while the painting is lit;
    the rays drift very slowly (transform only, so it stays cheap). */
 .room-rays {
@@ -85,15 +85,15 @@ html.has-split .room-split { opacity: 1; }
   opacity: 0;
   transition: opacity calc(var(--ambient) * 1.6) var(--ease-breath);
   background:
-    radial-gradient(circle at 86% 14%, rgb(255 226 160 / 0.62), rgb(255 190 105 / 0.3) 8%, rgb(240 140 80 / 0.13) 22%, transparent 46%),
-    radial-gradient(120% 70% at 90% 8%, rgb(236 132 92 / 0.16), transparent 62%),
-    linear-gradient(200deg, rgb(255 170 110 / 0.1), transparent 55%);
+    radial-gradient(circle at 14% 14%, rgb(255 226 160 / 0.62), rgb(255 190 105 / 0.3) 8%, rgb(240 140 80 / 0.13) 22%, transparent 46%),
+    radial-gradient(120% 70% at 10% 8%, rgb(236 132 92 / 0.16), transparent 62%),
+    linear-gradient(160deg, rgb(255 170 110 / 0.1), transparent 55%);
 }
 .room-rays::before, .room-rays::after {
   content: '';
   position: absolute;
   width: 280vmax; height: 280vmax;
-  left: calc(86% - 140vmax); top: calc(14% - 140vmax);
+  left: calc(14% - 140vmax); top: calc(14% - 140vmax);
   -webkit-mask: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.55) 16%, transparent 34%);
           mask: radial-gradient(circle, #000 0%, rgb(0 0 0 / 0.55) 16%, transparent 34%);
   filter: blur(7px);
