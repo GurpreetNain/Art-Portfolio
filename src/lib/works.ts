@@ -23,6 +23,8 @@ export interface Work {
   studio_video?: string;
   /** Optional two-colour room for this painting: [left, right]. */
   backdrop?: string[];
+  /** Optional light effect in the room while this painting is lit, e.g. "sunrise". */
+  effect?: string;
 }
 export interface Room {
   slug: string;
