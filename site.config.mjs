@@ -16,7 +16,7 @@ export default {
 
   // The web address of the site once it is live. Change this after your first deploy
   // (e.g. 'https://gurpreetnain.com'). No slash at the end.
-  url: 'https://gurpreetnain.netlify.app',
+  url: 'https://gurpreetnain.com',
 
   // Where people can find you. Leave email empty ('') to hide it.
   email: '',

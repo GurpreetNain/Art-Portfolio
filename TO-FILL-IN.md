@@ -11,9 +11,7 @@ builds.
 
 - [ ] **`email`**: the address you want people to write to. While it's blank
       the Contact page shows only Instagram and Substack.
-- [ ] **`url`**: your real web address once the site is live. It's currently
-      `https://gurpreetnain.netlify.app`, which is a guess. Search engines and
-      link previews use this.
+- [x] **`url`**: set to `https://gurpreetnain.com`.
 
 ## 2. The facts about each painting (`artworks.json`)
 
