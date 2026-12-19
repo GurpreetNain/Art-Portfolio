@@ -153,6 +153,90 @@ const ogImage = new URL(image, Astro.site);
     <div class="room-rays" aria-hidden="true"></div>
     <div class="room-ripples" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="room-warmth" aria-hidden="true"><i></i><i></i></div>
+    <div class="room-leaf" aria-hidden="true">
+      <div class="leaf-fall">
+        <div class="leaf-sway">
+          <svg class="leaf" viewBox="0 0 120 200">
+            <defs>
+              <linearGradient id="leaf-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff3c4" />
+                <stop offset="0.35" stop-color="#e8c066" />
+                <stop offset="0.7" stop-color="#b47f24" />
+                <stop offset="1" stop-color="#6e4a12" />
+              </linearGradient>
+              <linearGradient id="leaf-glint" x1="0" y1="0" x2="1" y2="0.4">
+                <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                <stop offset="0.45" stop-color="#fff" stop-opacity="0" />
+                <stop offset="0.5" stop-color="#fffbe8" stop-opacity="0.85" />
+                <stop offset="0.55" stop-color="#fff" stop-opacity="0" />
+                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                <animate attributeName="x1" values="-1;1;-1" dur="7s" repeatCount="indefinite" />
+                <animate attributeName="x2" values="0;2;0" dur="7s" repeatCount="indefinite" />
+              </linearGradient>
+              <clipPath id="leaf-shape"><path d="M 60 6 C 98 40 112 96 92 142 C 82 166 70 180 60 194 C 50 180 38 166 28 142 C 8 96 22 40 60 6 Z" /></clipPath>
+              <filter id="leaf-leaf" x="-20%" y="-20%" width="140%" height="140%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n" />
+                <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.35 1.08" result="grain" />
+                <feComposite in="SourceGraphic" in2="grain" operator="in" />
+              </filter>
+            </defs>
+            <g clip-path="url(#leaf-shape)" filter="url(#leaf-leaf)">
+              <rect width="120" height="200" fill="url(#leaf-gold)" />
+              <path d="M 60 6 C 98 40 112 96 92 142 C 82 166 70 180 60 194 Z" fill="#4a3008" opacity="0.18" />
+              <rect width="120" height="200" fill="url(#leaf-glint)" />
+            </g>
+            <g class="leaf__veins">
+              <path d="M 60 12 C 58 70 59 130 60 194" />
+              <path d="M 59 52 C 48 44 40 40 32 38 M 60 52 C 72 44 80 40 88 38 M 59 84 C 46 76 36 72 26 72 M 60 84 C 74 76 84 72 94 72 M 59 116 C 47 110 38 108 28 110 M 60 116 C 73 110 82 108 92 110 M 60 146 C 51 142 44 142 38 146 M 60 146 C 69 142 76 142 82 146" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="room-waves" aria-hidden="true">
+      <svg class="shore" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <!-- Water: small lit ripples with bright glints, like low sun on a wash. -->
+          <filter id="shore-ripple" x="-200" y="0" width="2000" height="900" filterUnits="userSpaceOnUse">
+            <feTurbulence type="fractalNoise" baseFrequency="0.006 0.045" numOctaves="4" seed="9" result="h" />
+            <feDiffuseLighting in="h" surfaceScale="5" diffuseConstant="1" lighting-color="#1c4cc0" result="body">
+              <feDistantLight azimuth="250" elevation="28" />
+            </feDiffuseLighting>
+            <feSpecularLighting in="h" surfaceScale="5" specularConstant="1.3" specularExponent="18" lighting-color="#d6e6ff" result="glint">
+              <feDistantLight azimuth="250" elevation="22" />
+            </feSpecularLighting>
+            <feComposite in="body" in2="glint" operator="arithmetic" k2="0.9" k3="1" />
+          </filter>
+          <!-- Wet sand: smooth, with long soft sheen where the wash has just pulled back. -->
+          <filter id="shore-sand" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0016 0.012" numOctaves="3" seed="4" result="h" />
+            <feGaussianBlur in="h" stdDeviation="3" result="hs" />
+            <feSpecularLighting in="hs" surfaceScale="12" specularConstant="0.9" specularExponent="12" lighting-color="#7fa3f0" result="sheen">
+              <feDistantLight azimuth="250" elevation="30" />
+            </feSpecularLighting>
+            <feFlood flood-color="#0b1a44" result="base" />
+            <feComposite in="base" in2="sheen" operator="arithmetic" k2="1" k3="0.55" />
+          </filter>
+          <filter id="shore-foam" x="-5%" y="-50%" width="110%" height="200%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02 0.3" numOctaves="2" seed="6" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="12" result="rough" />
+            <feGaussianBlur in="rough" stdDeviation="0.6" />
+          </filter>
+          <clipPath id="shore-water">
+            <path d="M -50 -50 L 1650 -50 L 1650 455 C 1460 470 1320 500 1150 492 C 960 484 860 520 690 530 C 520 540 380 560 220 572 C 120 580 40 590 -50 596 Z" />
+          </clipPath>
+        </defs>
+        <rect width="1600" height="900" filter="url(#shore-sand)" />
+        <g class="shore__wash">
+          <g clip-path="url(#shore-water)">
+            <g class="shore__ripples"><rect x="-200" width="2000" height="900" filter="url(#shore-ripple)" /></g>
+          </g>
+          <path class="shore__film" d="M 1650 455 C 1460 470 1320 500 1150 492 C 960 484 860 520 690 530 C 520 540 380 560 220 572 C 120 580 40 590 -50 596" />
+          <path class="shore__foam" filter="url(#shore-foam)" d="M 1650 455 C 1460 470 1320 500 1150 492 C 960 484 860 520 690 530 C 520 540 380 560 220 572 C 120 580 40 590 -50 596" />
+          <path class="shore__foam shore__foam--back" filter="url(#shore-foam)" d="M 1650 420 C 1440 438 1300 460 1120 456 C 940 452 840 488 660 496 C 500 504 360 524 200 534 C 100 540 30 548 -50 552" />
+        </g>
+      </svg>
+    </div>
     <div class="room-mosaic" aria-hidden="true">
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
         <defs>

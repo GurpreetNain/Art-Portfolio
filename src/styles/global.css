@@ -267,6 +267,60 @@ html[data-effect='embrace'] .room-warmth { opacity: 1; }
 .lit__caption { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .brushflow { transition: none; } .brushflow path { animation: none; } }
 
+/* Leaf: for Unveiling Hidden Depths. A single gilded leaf, fallen from the vine in the
+   painting, drifting down through the dark room, turning and catching the light. */
+.room-leaf {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 0.8) var(--ease-breath);
+  perspective: 900px;
+}
+.leaf-fall { position: absolute; left: 26vw; top: -14vh; animation: leaf-fall 19s linear infinite; animation-play-state: paused; }
+.leaf-sway { transform-style: preserve-3d; animation: leaf-sway 4.75s ease-in-out infinite alternate; animation-play-state: paused; }
+.leaf { display: block; width: clamp(46px, 4.6vw, 78px); height: auto; overflow: visible;
+  filter: drop-shadow(0 0 14px rgb(240 196 96 / 0.45)) drop-shadow(0 6px 10px rgb(0 0 0 / 0.5));
+  animation: leaf-turn 6.3s ease-in-out infinite; animation-play-state: paused; }
+.leaf__veins path { fill: none; stroke: #5a3a0c; stroke-width: 1.6; stroke-linecap: round; opacity: 0.55; }
+html[data-effect='leaf'] .room-leaf { opacity: 1; }
+html[data-effect='leaf'] :is(.leaf-fall, .leaf-sway, .leaf) { animation-play-state: running; }
+@keyframes leaf-fall {
+  0% { transform: translate(0, 0); opacity: 0; }
+  6% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(-9vw, 128vh); opacity: 0; }
+}
+@keyframes leaf-sway { from { transform: translateX(-5vw) rotateZ(-28deg); } to { transform: translateX(5vw) rotateZ(24deg); } }
+@keyframes leaf-turn {
+  0% { transform: rotateY(0deg) rotateX(18deg); }
+  50% { transform: rotateY(160deg) rotateX(-12deg); }
+  100% { transform: rotateY(360deg) rotateX(18deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaf-fall, .leaf-sway, .leaf { animation: none; }
+  .leaf-fall { top: 38vh; transform: rotate(-18deg); }
+}
+
+/* Waves: for The Butterfly and the Wave. Three rows of painted waves rolling along the
+   bottom of the room, the nearest ones brightest, with foam along each crest. */
+.room-waves {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 0.8) var(--ease-breath);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%);
+}
+/* A shoreline seen close up: rippling water full of glints, a foam edge that washes in
+   and pulls back, and wet sand shining where it has just been. */
+.shore { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.05; }
+.shore__foam { fill: none; stroke: #eef4ff; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 140 6 40 4 90 8; opacity: 0.9; }
+.shore__foam--back { stroke-width: 3; stroke-dasharray: none; opacity: 0.35; }
+/* The thin film of water just behind the foam, shining on the sand. */
+.shore__film { fill: none; stroke: #5d8cf0; stroke-width: 70; opacity: 0.22; transform: translateY(38px); filter: blur(10px); }
+.shore__wash { animation: shore-wash 9s ease-in-out infinite alternate; animation-play-state: paused; }
+.shore__ripples { animation: shore-shimmer 14s linear infinite alternate; animation-play-state: paused; }
+html[data-effect='waves'] .room-waves { opacity: 1; }
+html[data-effect='waves'] :is(.shore__wash, .shore__ripples) { animation-play-state: running; }
+@keyframes shore-wash { from { transform: translateY(-34px); } to { transform: translateY(46px); } }
+@keyframes shore-shimmer { from { transform: translateX(0); } to { transform: translateX(-120px); } }
+@media (prefers-reduced-motion: reduce) { .shore__wash, .shore__ripples { animation: none; } }
+
 /* Mosaic: for Mosaic of Everyone. Coffee splashes on the daylight side, blue ink on the
    night side, and one huge face drawn in a single line across both, drawing itself. */
 .room-mosaic {

@@ -299,6 +299,7 @@
     },
     {
       "slug": "unveiling-hidden-depths",
+      "effect": "leaf",
       "title": "Unveiling Hidden Depths",
       "year": "2023",
       "medium": "",
@@ -505,6 +506,7 @@
     },
     {
       "slug": "the-butterfly-and-the-wave",
+      "effect": "waves",
       "title": "The Butterfly and the Wave",
       "year": "",
       "medium": "",
