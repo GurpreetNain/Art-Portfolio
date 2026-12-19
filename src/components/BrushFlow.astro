@@ -1,0 +1,77 @@
+---
+// Brushstrokes that carry on past the right edge of a painting, as if the hair in it
+// kept flowing out into the room. Placed inside the painting's frame; shown when lit.
+// The painting's hair colours in spectrum order, so neighbouring strokes blend into each other.
+const colours = ['#8a3fb0', '#2c4fc9', '#19a7d8', '#2fb24a', '#f6d32b', '#f7891f', '#e8321e', '#d7266f'];
+const hue = (k: number) => colours[((Math.round(k) % colours.length) + colours.length) % colours.length];
+let seed = 11;
+const r = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+const H = 700;
+const strokes = Array.from({ length: 64 }, (_, i) => {
+  const y0 = 20 + (i / 63) * (H - 40) + (r() - 0.5) * 30;
+  const v = (y0 - H * 0.42) / H; // above the middle sweeps up, below sweeps down, like the hair
+  const low = y0 > H * 0.58;
+  const len = low ? 120 + r() * 220 : 380 + r() * 600 * (1 - Math.max(0, -v) * 0.5);
+  const lift = (v - 0.32) * len * (0.7 + r() * 0.5);
+  const w = 12 + r() * 24;
+  const p = [
+    [-30, y0],
+    [len * 0.33, y0 + lift * 0.15 + (r() - 0.5) * 40],
+    [len * 0.66, y0 + lift * 0.55 + (r() - 0.5) * 40],
+    [len, y0 + lift],
+  ];
+  // Tapered ribbon along the cubic: full width at the painting, thinning to a point.
+  const n = 28;
+  const pt = (t: number) => {
+    const m = 1 - t;
+    return [0, 1].map((k) => m * m * m * p[0][k] + 3 * m * m * t * p[1][k] + 3 * m * t * t * p[2][k] + t * t * t * p[3][k]);
+  };
+  const top: string[] = [];
+  const bot: string[] = [];
+  for (let s = 0; s <= n; s++) {
+    const t = s / n;
+    const [x, y] = pt(t);
+    const [x2, y2] = pt(Math.min(1, t + 0.01));
+    const [x1, y1] = pt(Math.max(0, t - 0.01));
+    const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1;
+    const half = (w / 2) * Math.pow(1 - t, 0.8) * (0.85 + 0.15 * Math.sin(t * 9 + i));
+    top.push(`${(x - (dy / l) * half).toFixed(1)},${(y + (dx / l) * half).toFixed(1)}`);
+    bot.unshift(`${(x + (dy / l) * half).toFixed(1)},${(y - (dx / l) * half).toFixed(1)}`);
+  }
+  return {
+    d: `M ${top.join(' L ')} L ${bot.join(' L ')} Z`,
+    from: hue(i / 4 + r() * 1.6),
+    to: hue(i / 4 + 1.5 + r() * 2),
+    x1: -30, x2: len,
+    dim: low,
+    sway: (-r() * 6).toFixed(2),
+  };
+});
+---
+
+<svg class="brushflow" viewBox={`0 0 1000 ${H}`} preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+  <defs>
+    <linearGradient id="brushflow-fade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" />
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0.7" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <mask id="brushflow-mask"><rect x="-40" y="-200" width="1040" height={H + 400} fill="url(#brushflow-fade)" /></mask>
+    <filter id="brushflow-paint" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.35 0.012" numOctaves="2" seed="3" result="n" />
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 1.12" result="streaks" />
+      <feComposite in="SourceGraphic" in2="streaks" operator="in" result="painted" />
+      <feGaussianBlur in="painted" stdDeviation="0.7" />
+    </filter>
+    {strokes.map((s, i) => (
+      <linearGradient id={`bf-${i}`} gradientUnits="userSpaceOnUse" x1={s.x1} x2={s.x2.toFixed(0)} y1="0" y2="0">
+        <stop offset="0" stop-color={s.from} />
+        <stop offset="1" stop-color={s.to} />
+      </linearGradient>
+    ))}
+  </defs>
+  <g mask="url(#brushflow-mask)" filter="url(#brushflow-paint)">
+    {strokes.map((s, i) => <path d={s.d} fill={`url(#bf-${i})`} class={s.dim ? 'dim' : undefined} style={`--s:${s.sway}s`} />)}
+  </g>
+</svg>

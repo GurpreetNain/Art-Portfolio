@@ -12,6 +12,65 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Threshold from '../components/Threshold.astro';
 
+// Splashes for Mosaic of Everyone: coffee on the daylight side, blue ink on the night side.
+const rand = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const splashes = (() => {
+  const r = rand(7);
+  const out: { x: number; y: number; rad: number; side: 'day' | 'night'; rx?: number; rot?: number }[] = [];
+  for (let k = 0; k < 8; k++) {
+    const side = k % 2 ? 'night' : 'day';
+    const cx = side === 'day' ? 80 + r() * 560 : 960 + r() * 560;
+    const cy = 60 + r() * 780;
+    const big = 26 + r() * 60;
+    out.push({ x: cx, y: cy, rad: big, side });
+    for (let d = 0; d < 6; d++) {
+      // streaks thrown out from the splash
+      const a = r() * Math.PI * 2;
+      const len = big * (1.2 + r() * 2.2);
+      out.push({ x: cx + Math.cos(a) * len * 0.75, y: cy + Math.sin(a) * len * 0.75, rad: 2 + r() * 5, rx: len * 0.6, rot: (a * 180) / Math.PI, side });
+    }
+    for (let d = 0; d < 16; d++) {
+      const a = r() * Math.PI * 2;
+      const dist = big * (1.2 + r() * 3.2);
+      out.push({ x: cx + Math.cos(a) * dist, y: cy + Math.sin(a) * dist, rad: 0.8 + r() * r() * big * 0.14, side });
+    }
+  }
+  return out;
+})();
+// One continuous line drawing of a face, like the faces in the painting.
+const oneLineFace =
+  'M 200 20 C 90 20 40 110 45 220 C 50 330 95 430 160 480 C 185 500 215 500 240 480 C 305 430 350 330 355 220 C 360 110 310 20 200 20 ' +
+  'C 170 90 120 150 105 170 C 125 150 160 150 180 165 C 165 185 125 190 110 180 C 125 200 165 200 180 185 ' +
+  'C 195 230 190 290 175 320 C 190 335 215 335 230 322 C 215 280 225 220 225 190 C 240 200 285 205 300 185 ' +
+  'C 285 170 245 170 225 185 C 245 150 285 148 305 165 C 300 250 270 340 250 370 C 230 365 210 360 200 368 ' +
+  'C 190 360 170 365 150 372 C 175 395 225 395 255 370 C 225 380 175 380 150 372';
+
+// Prayer flags for the Prayer Flags room: one string of cloth flags running from close
+// to the eye (huge, soft, out of focus) off into the distance, in the traditional order
+// blue, white, red, green, yellow, each one billowing on its own.
+const flagColours = ['#2c5bd0', '#efe9dc', '#d23a2c', '#2f9a55', '#f0c23a'];
+const flagRuns = [
+  { P0: [1750, -120], C: [1050, 160], P1: [-160, 230], n: 10, s0: 2.9, s1: 2.1 },
+  { P0: [-170, 360], C: [760, 720], P1: [1770, 400], n: 12, s0: 2.4, s1: 2.6 },
+  { P0: [1770, 640], C: [880, 820], P1: [-170, 1000], n: 10, s0: 3.2, s1: 2.6 },
+].map(({ P0, C, P1, n, s0, s1 }, r) => ({
+  cord: `M ${P0[0]} ${P0[1]} Q ${C[0]} ${C[1]} ${P1[0]} ${P1[1]}`,
+  flags: Array.from({ length: n }, (_, i) => {
+    const t = (i + 0.5) / n;
+    const q = (k: number) => (1 - t) ** 2 * P0[k] + 2 * (1 - t) * t * C[k] + t * t * P1[k];
+    const dx = 2 * (1 - t) * (C[0] - P0[0]) + 2 * t * (P1[0] - C[0]);
+    const dy = 2 * (1 - t) * (C[1] - P0[1]) + 2 * t * (P1[1] - C[1]);
+    let angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+    if (Math.abs(angle) > 90) angle += 180;
+    return {
+      x: q(0).toFixed(1), y: q(1).toFixed(1), angle: angle.toFixed(1),
+      scale: (s0 + (s1 - s0) * t).toFixed(2),
+      fill: flagColours[(i + r * 2) % 5],
+      delay: ((i * 0.53 + r) % 2.6).toFixed(2),
+    };
+  }),
+}));
+
 interface Props {
   title?: string;
   description?: string;
@@ -94,6 +153,112 @@ const ogImage = new URL(image, Astro.site);
     <div class="room-rays" aria-hidden="true"></div>
     <div class="room-ripples" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="room-warmth" aria-hidden="true"><i></i><i></i></div>
+    <div class="room-mosaic" aria-hidden="true">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="face-ink" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="620" y2="0">
+            <stop offset="0" stop-color="#f0d2a4" />
+            <stop offset="1" stop-color="#c9ec7a" />
+          </linearGradient>
+          <filter id="splash-edge" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" />
+            <feDisplacementMap in="SourceGraphic" scale="26" />
+          </filter>
+        </defs>
+        <g class="mosaic__splash" filter="url(#splash-edge)">
+          {splashes.map((d) =>
+            d.rx ? (
+              <ellipse cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} rx={d.rx.toFixed(1)} ry={d.rad.toFixed(1)} transform={`rotate(${d.rot!.toFixed(1)} ${d.x.toFixed(1)} ${d.y.toFixed(1)})`} class={`splash--${d.side}`} />
+            ) : (
+              <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.rad.toFixed(1)} class={`splash--${d.side}`} />
+            ),
+          )}
+        </g>
+        <path class="mosaic__face" d={oneLineFace} pathLength="1" transform="translate(-10 30) scale(1.58)" />
+      </svg>
+    </div>
+    <div class="room-flags" aria-hidden="true">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="cloth-light" cx="0.45" cy="0.35" r="0.75">
+            <stop offset="0" stop-color="#fff" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </radialGradient>
+          <pattern id="cloth-script" width="18" height="9" patternUnits="userSpaceOnUse">
+            <path d="M1 4.5h7M10 4.5h5" stroke="#1d140c" stroke-width="1.1" stroke-opacity="0.35" />
+          </pattern>
+          <path id="cloth" d="M -50 0 L 50 0 C 64 30 42 72 60 112 L 46 103 L 35 118 L 21 105 L 8 120 L -6 106 L -20 119 L -34 104 L -48 116 C -60 74 -38 36 -50 0 Z" />
+        </defs>
+        {flagRuns.map((run) => (
+          <g>
+            <path class="flags__cord" d={run.cord} />
+            {run.flags.map((f) => (
+              <g transform={`translate(${f.x} ${f.y}) rotate(${f.angle}) scale(${f.scale})`}>
+                <g class="flag" style={`--d:-${f.delay}s`}>
+                  <use href="#cloth" fill={f.fill} />
+                  <use href="#cloth" fill="url(#cloth-script)" />
+                  <use href="#cloth" fill="url(#cloth-light)" />
+                </g>
+              </g>
+            ))}
+          </g>
+        ))}
+      </svg>
+    </div>
+    <div class="room-faces" aria-hidden="true"><i></i><i></i></div>
+    <div class="room-ember" aria-hidden="true"><i></i></div>
+    <div class="room-gilt" aria-hidden="true">
+      <svg width="0" height="0" style="position:absolute">
+        <!-- Sunset clouds: fractal vapour shaped into a soft bank, lit low from above so the
+             tops catch gold and the undersides fall into smoky amber. -->
+        <defs>
+          <filter id="sky-1" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="300" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.006 0.016" numOctaves="4" seed="3" result="noise" />
+            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.9" result="vapour" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="34" result="blob" />
+            <feComposite in="vapour" in2="blob" operator="arithmetic" k1="1.9" k4="-0.12" result="dense" />
+            <feGaussianBlur in="dense" stdDeviation="2.2" result="density" />
+            <feDiffuseLighting in="density" surfaceScale="3.5" diffuseConstant="1.45" lighting-color="#ffb84e" result="sunlit">
+              <feDistantLight azimuth="265" elevation="24" />
+            </feDiffuseLighting>
+            <feFlood flood-color="#3c2008" result="shade" />
+            <feComposite in="sunlit" in2="shade" operator="arithmetic" k2="1" k3="0.55" result="lit" />
+            <feComposite in="lit" in2="density" operator="in" />
+          </filter>
+          <filter id="sky-2" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="300" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="4" seed="17" result="noise" />
+            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.9" result="vapour" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="34" result="blob" />
+            <feComposite in="vapour" in2="blob" operator="arithmetic" k1="1.9" k4="-0.12" result="dense" />
+            <feGaussianBlur in="dense" stdDeviation="2.2" result="density" />
+            <feDiffuseLighting in="density" surfaceScale="3.5" diffuseConstant="1.45" lighting-color="#ffb84e" result="sunlit">
+              <feDistantLight azimuth="265" elevation="24" />
+            </feDiffuseLighting>
+            <feFlood flood-color="#3c2008" result="shade" />
+            <feComposite in="sunlit" in2="shade" operator="arithmetic" k2="1" k3="0.55" result="lit" />
+            <feComposite in="lit" in2="density" operator="in" />
+          </filter>
+          <filter id="sky-3" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="300" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.007 0.012" numOctaves="4" seed="29" result="noise" />
+            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.9" result="vapour" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="34" result="blob" />
+            <feComposite in="vapour" in2="blob" operator="arithmetic" k1="1.9" k4="-0.12" result="dense" />
+            <feGaussianBlur in="dense" stdDeviation="2.2" result="density" />
+            <feDiffuseLighting in="density" surfaceScale="3.5" diffuseConstant="1.45" lighting-color="#ffb84e" result="sunlit">
+              <feDistantLight azimuth="265" elevation="24" />
+            </feDiffuseLighting>
+            <feFlood flood-color="#3c2008" result="shade" />
+            <feComposite in="sunlit" in2="shade" operator="arithmetic" k2="1" k3="0.55" result="lit" />
+            <feComposite in="lit" in2="density" operator="in" />
+          </filter>
+        </defs>
+      </svg>
+      <svg class="cloud c1" viewBox="0 0 600 300"><g fill="#fff" filter="url(#sky-1)"><ellipse cx="300" cy="160" rx="185" ry="52"/></g></svg>
+      <svg class="cloud c2" viewBox="0 0 600 300"><g fill="#fff" filter="url(#sky-2)"><ellipse cx="300" cy="150" rx="170" ry="60"/></g></svg>
+      <svg class="cloud c3" viewBox="0 0 600 300"><g fill="#fff" filter="url(#sky-3)"><ellipse cx="300" cy="160" rx="190" ry="48"/></g></svg>
+      <svg class="cloud c4" viewBox="0 0 600 300"><g fill="#fff" filter="url(#sky-2)"><ellipse cx="300" cy="155" rx="165" ry="52"/></g></svg>
+      <svg class="cloud c5" viewBox="0 0 600 300"><g fill="#fff" filter="url(#sky-1)"><ellipse cx="300" cy="150" rx="150" ry="42"/></g></svg>
+    </div>
     <div class="room-light" aria-hidden="true"></div>
     {threshold && <Threshold />}
     <Header />

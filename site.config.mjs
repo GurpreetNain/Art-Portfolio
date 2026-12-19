@@ -25,6 +25,16 @@ export default {
   // A faint "© Gurpreet Nain" in the corner of the full-screen viewer. true or false.
   watermark: true,
 
+  // Your photo on the home page, under your name. Put the file in the "public" folder
+  // and write its name here, e.g. '/portrait.jpg'. Leave '' to hide it.
+  portrait: '/portrait.jpg',
+
+  // A short paragraph on the home page, under your name and tagline. Leave '' to hide it.
+  intro: 'Half of me calculates lift.\nThe other half paints the things that fly anyway.',
+
+  // A small label under the photo, like a card beside a painting. Leave '' for none.
+  portraitCaption: 'The artist, off duty',
+
   // The closing line of the home page (from your essay "Two Worlds Colliding").
   closingLine:
     'I measure my days not just in data points collected, but in whether I allowed myself to mix cadmium yellow with a touch of quinacridone rose just to see what happens.',

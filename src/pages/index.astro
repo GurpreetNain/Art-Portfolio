@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import LitWork from '../components/LitWork.astro';
 import Ending from '../components/Ending.astro';
@@ -16,17 +18,98 @@ const hung = await Promise.all(
     .filter(({ list }) => list.length)
     .map(async ({ room, list }) => ({ room, list, cover: await palette(list[0]) })),
 );
-const p0 = hung[0]?.cover;
+// The opening of the home page has its own midnight, apart from any painting's colours.
+const night = { ground: '#0d0b0a', glow: '#c99a5b' };
 const latest = substack.posts[0];
 const [given, ...rest] = site.name.split(' ');
+// The portrait shows once its file is in /public; until then a marked space is
+// shown while developing, and nothing on the live site.
+const portrait = site.portrait && fs.existsSync(path.join(process.cwd(), 'public', site.portrait)) ? site.portrait : '';
+const portraitSpace = !portrait && import.meta.env.DEV;
+
+// A sailplane in gold brush strokes. Each part is one calligraphic stroke: a curve whose
+// width swells and tapers like a loaded brush (ribbon), revealed along its length as if
+// painted (centre line used as a mask). Coordinates are the plane's own, nose to the right.
+type P = [number, number];
+function bez(a: P, b: P, c: P, d: P, t: number): P {
+  const u = 1 - t;
+  return [0, 1].map((k) => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k]) as P;
+}
+function ribbon(pts: [P, P, P, P], w0: number, wMax: number, w1: number, peak = 0.35, n = 56) {
+  const ease = (x: number) => Math.sin((Math.PI / 2) * x);
+  const width = (t: number) =>
+    t < peak ? w0 + (wMax - w0) * ease(t / peak) : wMax + (w1 - wMax) * (1 - Math.cos((Math.PI / 2) * ((t - peak) / (1 - peak))));
+  const L: string[] = [], R: string[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const [x, y] = bez(...pts, t);
+    const [x2, y2] = bez(...pts, Math.min(1, t + 0.001));
+    const [x1, y1] = bez(...pts, Math.max(0, t - 0.001));
+    const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+    const nx = -(y2 - y1) / len, ny = (x2 - x1) / len, h = width(t) / 2;
+    L.push(`${(x + nx * h).toFixed(1)} ${(y + ny * h).toFixed(1)}`);
+    R.unshift(`${(x - nx * h).toFixed(1)} ${(y - ny * h).toFixed(1)}`);
+  }
+  const [a, b, c, d] = pts;
+  return {
+    shape: `M ${L.join(' L ')} L ${R.join(' L ')} Z`,
+    spine: `M ${a.join(' ')} C ${b.join(' ')}, ${c.join(' ')}, ${d.join(' ')}`,
+    reach: Math.max(w0, wMax, w1) + 14,
+  };
+}
+const flip = (pts: [P, P, P, P]) => pts.map(([x, y]) => [x, -y]) as [P, P, P, P];
+const wing: [P, P, P, P] = [[64, 8], [63, 120], [60, 230], [50, 318]];
+const tail: [P, P, P, P] = [[-158, 4], [-159, 28], [-161, 52], [-166, 74]];
+const plane = [
+  { id: 'trail', ...ribbon([[-960, 330], [-700, 470], [-420, 120], [-196, 2]], 0, 10, 1.2, 0.5, 90), paint: 2.6, wait: 0.5, kind: 'trail' },
+  { id: 'body', ...ribbon([[-182, 0], [-60, 0], [80, 0], [182, 0]], 2.5, 21, 4, 0.78), paint: 1.1, wait: 2.8, kind: 'gilt' },
+  { id: 'wing-r', ...ribbon(wing, 36, 36, 7, 0.02), paint: 1.2, wait: 3.6, kind: 'gilt' },
+  { id: 'wing-l', ...ribbon(flip(wing), 36, 36, 7, 0.02), paint: 1.2, wait: 3.6, kind: 'gilt' },
+  { id: 'tail-r', ...ribbon(tail, 17, 17, 6, 0.02), paint: 0.6, wait: 4.6, kind: 'gilt' },
+  { id: 'tail-l', ...ribbon(flip(tail), 17, 17, 6, 0.02), paint: 0.6, wait: 4.6, kind: 'gilt' },
+  { id: 'canopy', ...ribbon([[132, 0], [120, 0], [104, 0], [90, 0]], 2, 8, 2, 0.4), paint: 0.5, wait: 5.1, kind: 'glass' },
+];
 ---
 
-<Base threshold ground={p0?.ground} glow={p0?.glow} jsonld={personLd}>
-  <section class="intro" data-ground={p0?.ground} data-glow={p0?.glow}>
-    <p class="kicker">Paintings · words · midnight lore</p>
-    <h1 class="intro__name">{given} <em>{rest.join(' ')}</em></h1>
-    <p class="intro__tag">{site.tagline}</p>
+<Base threshold ground={night.ground} glow={night.glow} jsonld={personLd}>
+  <section class:list={['intro', { 'intro--portrait': portrait || portraitSpace }]} data-ground={night.ground} data-glow={night.glow} data-effect="plane">
+    <svg class="intro__plane" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gilt" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9c7746" />
+          <stop offset="0.45" stop-color="#dcbd84" />
+          <stop offset="0.7" stop-color="#c29a5c" />
+          <stop offset="1" stop-color="#8d6a3d" />
+        </linearGradient>
+        {plane.map((p) => (
+          <mask id={`paint-${p.id}`} maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="4000" height="4000">
+            <path class="reveal" d={p.spine} stroke-width={p.reach} pathLength="1" style={`--paint:${p.paint}s;--wait:${p.wait}s`} />
+          </mask>
+        ))}
+      </defs>
+      <g class="plane__place">
+        <g class="plane__glide">
+          <g transform="translate(905 250) rotate(-22) scale(0.6)">
+            {plane.map((p) => <path class={`brush brush--${p.kind}`} d={p.shape} mask={`url(#paint-${p.id})`} />)}
+          </g>
+        </g>
+      </g>
+    </svg>
+    <div class="intro__text">
+      <p class="kicker">Paintings · words · midnight lore</p>
+      <h1 class="intro__name">{given} <em>{rest.join(' ')}</em></h1>
+      <p class="intro__tag">{site.tagline}</p>
+      {site.intro && <p class="intro__para">{site.intro}</p>}
+      <a class="intro__more mono" href="/about/">More about me <span aria-hidden="true">→</span></a>
+    </div>
+    {portrait && (
+      <figure class="intro__figure">
+        <img src={portrait} alt={`${site.name} in a gallery, reading on a bench beneath three framed works`} width="922" height="1154" decoding="async" fetchpriority="high" draggable="false" />
+        {site.portraitCaption && <figcaption class="mono">{site.portraitCaption}</figcaption>}
+      </figure>
+    )}
     <p class="intro__hint mono"><span class="breath" aria-hidden="true"></span>{works.length} paintings in {hung.length} rooms. Walk slowly; each one lights up as you reach it.</p>
+    {portraitSpace && <div class="intro__figure intro__figure--space mono">Your photo goes here<br />public{site.portrait || '/portrait.jpg'}</div>}
   </section>
 
   {hung.map(({ room, list, cover }, r) => (
@@ -56,3 +139,24 @@ const [given, ...rest] = site.name.split(' ');
 
   <Ending />
 </Base>
+
+<script>
+  // Paint the sailplane again each time you come back to the top of the page:
+  // whenever the opening becomes the lit "room" again, its strokes start over.
+  const art = document.querySelector<SVGSVGElement>('.intro__plane');
+  if (art) {
+    const root = document.documentElement;
+    let was = '';
+    const replay = () => {
+      const now = root.dataset.effect ?? '';
+      if (now === 'plane' && was !== 'plane') {
+        art.classList.remove('is-painting');
+        void art.getBoundingClientRect(); // let the browser forget the finished strokes
+        art.classList.add('is-painting');
+      }
+      was = now;
+    };
+    new MutationObserver(replay).observe(root, { attributes: true, attributeFilter: ['data-effect'] });
+    replay();
+  }
+</script>

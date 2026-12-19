@@ -21,6 +21,18 @@ export interface Work {
   alt: string;
   more_images?: MoreImage[];
   studio_video?: string;
+  /** Small label and heading over the extra photos: [kicker, heading]. */
+  more_heading?: string[];
+  /** One short line shown under the title in the rooms. */
+  line?: string;
+  /** Hand-picked colour strip for the painting page, instead of the automatic one. */
+  swatches?: string[];
+  /** A closing passage set apart from the text in the display font. A blank line starts a smaller last line. */
+  coda?: string;
+  /** The same painting in another light (for example its night negative), crossfaded over the main image. */
+  night_image?: string;
+  /** Small label and heading over the studio video: [kicker, heading]. */
+  video_heading?: string[];
   /** Optional two-colour room for this painting: [left, right]. */
   backdrop?: string[];
   /** Optional light effect in the room while this painting is lit, e.g. "sunrise". */
