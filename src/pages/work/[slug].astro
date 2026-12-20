@@ -6,6 +6,7 @@ import { Picture, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Viewer from '../../components/Viewer.astro';
 import BrushFlow from '../../components/BrushFlow.astro';
+import FaceSketch from '../../components/FaceSketch.astro';
 import site from '../../../site.config.mjs';
 import substack from '../../data/substack.json';
 import {
@@ -77,6 +78,8 @@ const swatches = work.swatches?.length ? work.swatches : p.swatches;
       <button
         class="work__frame protect"
         type="button"
+        data-light={work.light?.from}
+        style={work.light ? `--lc:${work.light.color}` : undefined}
         data-view-src={big}
         data-view-group="room"
         data-view-index={wallIndex}
@@ -98,6 +101,8 @@ const swatches = work.swatches?.length ? work.swatches : p.swatches;
           style={`background-image:url(${p.lqip});background-color:${p.swatches[0]}`}
         />
         {work.effect === 'brushflow' && <BrushFlow />}
+        {work.effect === 'sketch' && <FaceSketch />}
+        {work.light && <span class="frame__light" aria-hidden="true"></span>}
         {night && <img class="frame__night" src={night.src} alt="" aria-hidden="true" decoding="async" draggable="false" />}
       </button>
     </section>

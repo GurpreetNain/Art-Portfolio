@@ -37,6 +37,8 @@ export interface Work {
   backdrop?: string[];
   /** Optional light effect in the room while this painting is lit, e.g. "sunrise". */
   effect?: string;
+  /** A coloured gallery light on the canvas: which corner it comes from, and its colour. */
+  light?: { from: 'tl' | 't' | 'tr'; color: string };
 }
 export interface Room {
   slug: string;

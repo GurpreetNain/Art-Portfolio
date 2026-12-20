@@ -2,6 +2,7 @@
   "artworks": [
     {
       "slug": "still-water",
+      "light": {"from": "tl", "color": "#ff7a30"},
       "title": "Still Water",
       "year": "",
       "medium": "",
@@ -166,6 +167,7 @@
     },
     {
       "slug": "red-peak-blue-sea",
+      "light": {"from": "t", "color": "#ff4a32"},
       "title": "Red Peak, Blue Sea",
       "year": "",
       "medium": "",
@@ -191,6 +193,8 @@
     {
       "slug": "the-horizon-pretends",
       "title": "The Horizon Pretends",
+      "effect": "sealink",
+      "backdrop": ["#352035", "#0e2b38"],
       "year": "",
       "medium": "",
       "dimensions": "",
@@ -282,6 +286,7 @@
     },
     {
       "slug": "three-heads",
+      "effect": "heads",
       "title": "Three Heads",
       "year": "",
       "medium": "",
@@ -333,6 +338,7 @@
     },
     {
       "slug": "theory",
+      "light": {"from": "tr", "color": "#f4d46a"},
       "title": "Theory",
       "year": "",
       "medium": "",
@@ -367,6 +373,8 @@
     },
     {
       "slug": "the-face-in-yellow",
+      "effect": "sketch",
+      "light": {"from": "tl", "color": "#f6e58a"},
       "title": "The Face in Yellow",
       "year": "",
       "medium": "",

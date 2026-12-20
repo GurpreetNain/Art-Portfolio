@@ -267,6 +267,168 @@ html[data-effect='embrace'] .room-warmth { opacity: 1; }
 .lit__caption { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .brushflow { transition: none; } .brushflow path { animation: none; } }
 
+/* Sea Link: for The Horizon Pretends. Faint line drawing of the Bandra-Worli Sea Link at
+   dusk across the room. Its cables draw themselves in, the deck lights breathe, and
+   behind each cable fan a mountain slowly surfaces and sinks away again: the city
+   pretending, for a few minutes, to be a range. */
+.room-sealink {
+  position: fixed; left: 0; right: 0; top: 22vh; height: 58vh; z-index: -1; pointer-events: none;
+  opacity: 0; transition: opacity calc(var(--ambient) * 0.8) var(--ease-breath);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.room-sealink svg { width: 100%; height: 100%; }
+.sealink__steel { fill: none; stroke: #f3e2c2; stroke-linecap: round; opacity: 0.2; }
+.sealink__deck { stroke-width: 2.2; }
+.sealink__piers { stroke-width: 1.4; opacity: 0.7; }
+.sealink__tower { stroke-width: 3; }
+.sealink__cable {
+  stroke-width: 0.7; stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.6s cubic-bezier(0.4, 0, 0.2, 1) calc(0.6s + var(--i) * 0.025s);
+}
+.sealink__mountains .m-body { fill: url(#sealink-mtn); }
+.sealink__mountains .m-shade { fill: url(#sealink-shade); opacity: 0.85; }
+.sealink__mountains .m-snow { fill: #f4eeff; opacity: 0.8; }
+.sealink__mountains { opacity: 0; animation: sealink-pretend 20s ease-in-out infinite paused; }
+.sealink__lights circle { fill: #ffd794; opacity: 0.5; animation: necklace-breathe 4.5s ease-in-out infinite alternate paused; animation-delay: calc(var(--d) * -1); }
+.sealink__echo { opacity: 0.5; filter: blur(2px); }
+html[data-effect='sealink'] .room-sealink { opacity: 1; }
+html[data-effect='sealink'] .sealink__cable { stroke-dashoffset: 0; }
+html[data-effect='sealink'] :is(.sealink__mountains, .sealink__lights circle) { animation-play-state: running; }
+@keyframes sealink-pretend {
+  0%, 12% { opacity: 0; }
+  40%, 60% { opacity: 0.3; }
+  88%, 100% { opacity: 0; }
+}
+@keyframes necklace-breathe { from { opacity: 0.25; } to { opacity: 0.75; } }
+@media (max-width: 860px) { .room-sealink { top: 30vh; height: 40vh; } }
+@media (prefers-reduced-motion: reduce) {
+  .sealink__cable { transition: none; }
+  .sealink__mountains { animation: none; opacity: 0.12; }
+  .sealink__lights circle { animation: none; }
+}
+
+/* Heads: for Three Heads. Three gallery lights, one for each head, take turns. Each throws
+   its own tint onto the green wall from its own side, so the painting's shadow slowly
+   swings from one direction to the next, as if it can't decide which face to show you. */
+:is(.lit, .work)[data-effect='heads'] :is(.lit__frame, .work__frame)::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  width: 90%; aspect-ratio: 1; left: 5%; top: -30%;
+  border-radius: 50%; filter: blur(50px);
+  background: #d9a24a; opacity: 0;
+  transition: opacity 2.4s var(--ease-breath);
+  animation: heads-light 27s ease-in-out infinite paused;
+}
+:is(.lit.is-lit, .work.is-lit)[data-effect='heads'] :is(.lit__frame, .work__frame)::after { opacity: 1; animation-play-state: running; }
+:is(.lit.is-lit, .work.is-lit)[data-effect='heads'] :is(.lit__frame, .work__frame) img { animation: heads-shadow 27s ease-in-out infinite; }
+@keyframes heads-light {
+  0%, 22%   { transform: translate(-70%, 0); background: #d9a24a; opacity: 0.13; }
+  33%, 55%  { transform: translate(0, -18%); background: #efe3c8; opacity: 0.11; }
+  66%, 88%  { transform: translate(70%, 0); background: #c22a33; opacity: 0.12; }
+  100%      { transform: translate(-70%, 0); background: #d9a24a; opacity: 0.13; }
+}
+@keyframes heads-shadow {
+  0%, 22%   { box-shadow: 2.6rem 2.2rem 4.5rem -1.5rem rgb(0 0 0 / 0.8), -1.2rem -0.8rem 4rem -1rem rgb(217 162 74 / 0.12); }
+  33%, 55%  { box-shadow: 0 3rem 4.5rem -1.5rem rgb(0 0 0 / 0.8), 0 -1.4rem 4rem -1rem rgb(239 227 200 / 0.1); }
+  66%, 88%  { box-shadow: -2.6rem 2.2rem 4.5rem -1.5rem rgb(0 0 0 / 0.8), 1.2rem -0.8rem 4rem -1rem rgb(194 42 51 / 0.12); }
+  100%      { box-shadow: 2.6rem 2.2rem 4.5rem -1.5rem rgb(0 0 0 / 0.8), -1.2rem -0.8rem 4rem -1rem rgb(217 162 74 / 0.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.lit, .work)[data-effect='heads'] :is(.lit__frame, .work__frame)::after { animation: none; }
+  :is(.lit, .work)[data-effect='heads'] :is(.lit__frame, .work__frame) img { animation: none !important; }
+}
+
+/* Leaf light: a single warm gold lamp from the upper right, where the gilded vine climbs,
+   breathing slowly so the painting's shadow drifts gently across the wall below it. */
+:is(.lit, .work)[data-effect='leaf'] :is(.lit__frame, .work__frame)::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  width: 95%; aspect-ratio: 1; right: -38%; top: -34%;
+  border-radius: 50%; filter: blur(55px);
+  background: radial-gradient(closest-side, #e8b95a, #b98a2e 55%, transparent);
+  opacity: 0; transition: opacity 2.4s var(--ease-breath);
+  animation: leaf-lamp 14s ease-in-out infinite alternate paused;
+}
+:is(.lit.is-lit, .work.is-lit)[data-effect='leaf'] :is(.lit__frame, .work__frame)::after { opacity: 1; animation-play-state: running; }
+:is(.lit.is-lit, .work.is-lit)[data-effect='leaf'] :is(.lit__frame, .work__frame) img { animation: leaf-shadow 14s ease-in-out infinite alternate; }
+@keyframes leaf-lamp {
+  from { transform: translate(0, 0) scale(1); opacity: 0.16; }
+  to   { transform: translate(-8%, 6%) scale(1.08); opacity: 0.24; }
+}
+@keyframes leaf-shadow {
+  from { box-shadow: -2.2rem 2.4rem 4.5rem -1.4rem rgb(0 0 0 / 0.8), 1rem -1rem 3.5rem -1rem rgb(232 185 90 / 0.14); }
+  to   { box-shadow: -1.5rem 2.8rem 4.5rem -1.4rem rgb(0 0 0 / 0.8), 1.2rem -1.2rem 4rem -1rem rgb(232 185 90 / 0.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.lit, .work)[data-effect='leaf'] :is(.lit__frame, .work__frame)::after { animation: none; opacity: 0.18; }
+  :is(.lit, .work)[data-effect='leaf'] :is(.lit__frame, .work__frame) img { animation: none !important; }
+}
+
+/* Ember light: the ember up in the corner lights the canvas. Its warmth falls across the
+   painting from the upper right, darkening toward the far corner, and the painting
+   casts a long layered shadow down and to the left, so it sits off the wall like an
+   object in a real room. */
+:is(.lit, .work)[data-effect='ember'] :is(.lit__frame, .work__frame)::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(225deg, rgb(255 150 70 / 0.55), rgb(255 150 70 / 0.08) 38%, transparent 55%, rgb(0 0 20 / 0.45));
+  mix-blend-mode: soft-light; opacity: 0;
+  transition: opacity 2.4s var(--ease-breath);
+  animation: ember-surface 7s ease-in-out infinite alternate paused;
+}
+:is(.lit.is-lit, .work.is-lit)[data-effect='ember'] :is(.lit__frame, .work__frame)::after { opacity: 1; animation-play-state: running; }
+:is(.lit.is-lit, .work.is-lit)[data-effect='ember'] :is(.lit__frame, .work__frame) img {
+  box-shadow:
+    -0.3rem 0.4rem 0.6rem rgb(0 0 0 / 0.55),
+    -1.4rem 1.6rem 2.2rem -0.4rem rgb(0 0 0 / 0.5),
+    -3.6rem 4rem 6rem -1.5rem rgb(0 0 10 / 0.75),
+    0.5rem -0.5rem 2.4rem -0.6rem rgb(255 140 60 / 0.22);
+}
+@keyframes ember-surface { from { opacity: 0.75; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { :is(.lit, .work)[data-effect='ember'] :is(.lit__frame, .work__frame)::after { animation: none; } }
+
+/* Gallery light: a coloured lamp, in the painting's own colour, shines on the canvas from
+   one corner. The canvas brightens toward the lamp and darkens away from it, a faint
+   spill of that colour lands on the wall, and a layered shadow falls the other way. */
+.frame__light {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  mix-blend-mode: soft-light; opacity: 0;
+  background: linear-gradient(var(--la, 135deg), color-mix(in oklab, var(--lc) 70%, transparent), color-mix(in oklab, var(--lc) 10%, transparent) 40%, transparent 58%, rgb(0 0 15 / 0.45));
+  transition: opacity 2.4s var(--ease-breath);
+  animation: frame-light 8s ease-in-out infinite alternate paused;
+}
+[data-light='tl'] { --la: 135deg; --sx: 1; --sy: 1; }
+[data-light='t']  { --la: 180deg; --sx: 0; --sy: 1; }
+[data-light='tr'] { --la: 225deg; --sx: -1; --sy: 1; }
+:is(.lit.is-lit, .work.is-lit) .frame__light { opacity: 1; animation-play-state: running; }
+:is(.lit.is-lit, .work.is-lit) [data-light] img {
+  box-shadow:
+    calc(var(--sx) * 0.3rem) 0.45rem 0.6rem rgb(0 0 0 / 0.55),
+    calc(var(--sx) * 1.4rem) 1.7rem 2.2rem -0.4rem rgb(0 0 0 / 0.5),
+    calc(var(--sx) * 3.4rem) 4.2rem 6rem -1.5rem rgb(0 0 8 / 0.75),
+    calc(var(--sx) * -0.5rem) -0.55rem 2.6rem -0.6rem color-mix(in oklab, var(--lc) 28%, transparent);
+}
+@keyframes frame-light { from { opacity: 0.75; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .frame__light { animation: none; } }
+
+/* Sketch: for The Face in Yellow. Pencil lines on the wall draw the rest of her that was
+   never painted, and stop short; yellow bleeds a little off the canvas. */
+.facesketch {
+  position: absolute; left: -70%; top: -39.6%; width: 240%; height: 194.2%;
+  z-index: -1; pointer-events: none; overflow: visible; opacity: 0;
+  transition: opacity 2s var(--ease-breath);
+}
+:is(.lit.is-lit, .work.is-lit) .facesketch { opacity: 1; }
+.facesketch__bleed { fill: #e9d53c; opacity: 0; transform-box: fill-box; transition: opacity 5s var(--ease-breath) 0.8s; }
+:is(.lit.is-lit, .work.is-lit) .facesketch__bleed { opacity: 0.16; }
+.facesketch__lines path {
+  fill: none; stroke: #ddd3b4; stroke-width: 1.1px; stroke-linecap: round; opacity: 0.26;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 4.5s cubic-bezier(0.45, 0, 0.3, 1) calc(1s + var(--d));
+}
+.facesketch__lines path.guide { stroke-dasharray: 0.006 0.012; stroke-dashoffset: 0; opacity: 0; transition: opacity 3s var(--ease-breath) calc(0.6s + var(--d)); }
+:is(.lit.is-lit, .work.is-lit) .facesketch__lines path { stroke-dashoffset: var(--stop); }
+:is(.lit.is-lit, .work.is-lit) .facesketch__lines path.guide { stroke-dashoffset: 0; opacity: 0.12; }
+@media (prefers-reduced-motion: reduce) { .facesketch__lines path, .facesketch__bleed { transition: none; } }
+
 /* Leaf: for Unveiling Hidden Depths. A single gilded leaf, fallen from the vine in the
    painting, drifting down through the dark room, turning and catching the light. */
 .room-leaf {
