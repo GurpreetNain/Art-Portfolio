@@ -7,6 +7,7 @@ import Base from '../../layouts/Base.astro';
 import Viewer from '../../components/Viewer.astro';
 import BrushFlow from '../../components/BrushFlow.astro';
 import FaceSketch from '../../components/FaceSketch.astro';
+import GoldDrip from '../../components/GoldDrip.astro';
 import site from '../../../site.config.mjs';
 import substack from '../../data/substack.json';
 import {
@@ -102,6 +103,7 @@ const swatches = work.swatches?.length ? work.swatches : p.swatches;
         />
         {work.effect === 'brushflow' && <BrushFlow />}
         {work.effect === 'sketch' && <FaceSketch />}
+        {work.effect === 'goldrip' && <GoldDrip />}
         {work.light && <span class="frame__light" aria-hidden="true"></span>}
         {night && <img class="frame__night" src={night.src} alt="" aria-hidden="true" decoding="async" draggable="false" />}
       </button>

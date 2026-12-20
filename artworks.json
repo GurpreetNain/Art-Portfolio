@@ -542,11 +542,12 @@
       "medium": "",
       "dimensions": "",
       "series": "midnight-lore",
-      "note": "A wave big enough to swallow anything, and a butterfly that isn’t worried at all. That’s the kind of nerve I want.",
+      "note": "We assume a painting keeps the meaning it was born with. This one didn’t.\n\nI painted it during a stretch where everything felt heavy: a bad job, bad days stacked back to back, the kind of season where you just feel cornered. Back then, I think the wave was the point, curling and blue and big enough to swallow the frame.\n\nNow, standing in a much better place, I look at the exact same canvas and only see the butterfly. Still bright, still open, still there. The wave hasn’t shrunk. It just doesn’t scare me anymore. People so easily mistake fragile for scared. They were never the same thing.\n\nEven for the person who made it, a painting can live two completely different lives: first as something you made just to get through the tide, and years later, as proof that you did. Maybe art isn’t a timestamp of how you felt. Maybe it’s a mirror that quietly changes its answer once you finally survive the room you painted it in.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
       "image": "the-butterfly-and-the-wave.jpg",
+      "light": {"from": "tl", "color": "#ffd27a"},
       "alt": "A butterfly with long streaked wings of red, gold and violet hovers over a curling blue wave, painted thickly on a dark, starry ground.",
       "more_images": [],
       "studio_video": ""
@@ -558,11 +559,13 @@
       "medium": "",
       "dimensions": "",
       "series": "midnight-lore",
-      "note": "The cage is made of birds. They were never really in it. Some pages you don’t plan, you just let them say the thing you needed to hear.",
+      "note": "Some pages I don’t plan. This was one of them.\n\nFLY went down in the loudest blue I had, and then a black loop ran straight through it, and I let it. Some days the word you need most is the one you’ve tangled the worst.\n\nI only meant to draw a cage. But every bar came out as a bird, and when the ink dried there was nothing inside it and nothing holding it shut. Just habit, pretending to be geometry.\n\nAnd off to one side, a dragonfly, trailing that same blue behind it, going wherever it was going. It never needed telling.\n\nI keep this page for the mornings I catch myself writing instructions.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
       "image": "fly.jpg",
+      "effect": "escape",
+      "light": {"from": "tr", "color": "#a9c8ff"},
       "alt": "A pink and pale-blue sketchbook page layered with black brush loops, a blue dragonfly, a birdcage made of tiny flying birds, and the word FLY in bold blue strokes.",
       "more_images": [],
       "studio_video": ""
@@ -581,6 +584,8 @@
       "more_heading": ["By candlelight", "Four figures and a flame"],
       "video_heading": ["Up close", "A red light walks past them"],
       "image": "black-golden-grey.jpg",
+      "effect": "goldrip",
+      "light": {"from": "t", "color": "#f0d080"},
       "alt": "Four figures walk away down a grey, rain-washed street: one in white, one in black, two in coats of gold leaf. A gold shape drips from the top of the canvas.",
       "more_images": [
         {
@@ -604,6 +609,8 @@
       "featured": true,
       "more_heading": ["Written alongside", "The poem, by hand"],
       "image": "the-crimson-escape.jpg",
+      "effect": "crimson",
+      "light": {"from": "tl", "color": "#ff4040"},
       "alt": "A woman in a sweeping red dress spins among tall, dripping black silhouettes, her dress flecked with gold and a red scarf flying out behind her.",
       "more_images": [
         {
@@ -626,6 +633,8 @@
       "available": "",
       "featured": false,
       "image": "one-rainy-dusk.jpg",
+      "effect": "rain",
+      "light": {"from": "tr", "color": "#ffd88a"},
       "alt": "A rainy city street at dusk in deep blues: towers lit with yellow windows, and headlights and taillights smeared across the wet road.",
       "more_images": [],
       "studio_video": ""
@@ -637,11 +646,13 @@
       "medium": "",
       "dimensions": "",
       "series": "illusions",
-      "note": "The hour when the street lamps come on before the sky has finished burning. A car crosses the reflection, palms turn to silhouettes, and the whole boulevard looks like it’s melting into the light. Dusk is the only time a city goes quiet enough to be painted.",
+      "note": "There's a ten-minute window where the city stops knowing what colour it's supposed to be. I keep trying to catch it.\n\nThis time the sky was dragging itself sideways in yellow and orange, the buildings had gone magenta just to keep up, and the road was liquid enough to swallow the light whole. One black car crossed the streak anyway, unbothered by the mess it left behind. I liked it for that.\n\nFor those ten minutes nothing looked solid. Not the pavement, not the poles, not even the thoughts I'd sworn were urgent an hour before.\n\nI paint dusk when I need reminding that a day is allowed to end soft.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
       "image": "dusk-boulevard.jpg",
+    "effect": "dusk",
+    "light": {"from": "t", "color": "#ff9a4a"},
       "alt": "A city boulevard at sunset: a white sun in a red sky, magenta buildings and dark palm silhouettes, and a car moving through streaks of reflected colour on a wet road.",
       "more_images": [],
       "studio_video": ""

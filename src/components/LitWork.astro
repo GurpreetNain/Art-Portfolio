@@ -3,6 +3,7 @@
 import { Picture, getImage } from 'astro:assets';
 import BrushFlow from './BrushFlow.astro';
 import FaceSketch from './FaceSketch.astro';
+import GoldDrip from './GoldDrip.astro';
 import { imageFor, palette, metaLine, workHref, paintingWidths, PAINTING_QUALITY, type Work } from '../lib/works';
 
 interface Props {
@@ -43,6 +44,7 @@ const night = work.night_image
       />
       {work.effect === 'brushflow' && <BrushFlow />}
       {work.effect === 'sketch' && <FaceSketch />}
+      {work.effect === 'goldrip' && <GoldDrip />}
       {work.light && <span class="frame__light" aria-hidden="true"></span>}
       {night && <img class="frame__night" src={night.src} alt="" aria-hidden="true" loading="lazy" decoding="async" draggable="false" />}
     </a>
