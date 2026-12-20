@@ -35,6 +35,56 @@
   ],
   "redirects": [
     {
+      "source": "/work/the-sky-is-a-sea",
+      "destination": "/work/wrong-atlas/",
+      "permanent": true
+    },
+    {
+      "source": "/work/the-sky-is-a-sea/",
+      "destination": "/work/wrong-atlas/",
+      "permanent": true
+    },
+    {
+      "source": "/work/two-whales",
+      "destination": "/work/proof-of-patience/",
+      "permanent": true
+    },
+    {
+      "source": "/work/two-whales/",
+      "destination": "/work/proof-of-patience/",
+      "permanent": true
+    },
+    {
+      "source": "/work/astronaut-in-the-ocean",
+      "destination": "/work/wrong-gravity/",
+      "permanent": true
+    },
+    {
+      "source": "/work/astronaut-in-the-ocean/",
+      "destination": "/work/wrong-gravity/",
+      "permanent": true
+    },
+    {
+      "source": "/work/man-with-a-glass",
+      "destination": "/work/steal-like-an-artist/",
+      "permanent": true
+    },
+    {
+      "source": "/work/man-with-a-glass/",
+      "destination": "/work/steal-like-an-artist/",
+      "permanent": true
+    },
+    {
+      "source": "/work/the-offering",
+      "destination": "/work/red-without-reason/",
+      "permanent": true
+    },
+    {
+      "source": "/work/the-offering/",
+      "destination": "/work/red-without-reason/",
+      "permanent": true
+    },
+    {
       "source": "/work/faces-in-indigo",
       "destination": "/work/mosaic-of-everyone/",
       "permanent": true

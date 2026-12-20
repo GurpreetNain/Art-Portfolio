@@ -76,6 +76,29 @@ body {
   transition: opacity calc(var(--ambient) * 1.1) var(--ease-breath), --split-l var(--ambient) var(--ease-breath), --split-r var(--ambient) var(--ease-breath);
 }
 html.has-split .room-split { opacity: 1; }
+/* Swirl: for Phoenix. The fire and the water orbit slowly round the room and bleed into
+   each other, never settling into two halves. */
+.room-split { overflow: hidden; }
+.room-split::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 170vmax; height: 170vmax;
+  background:
+    radial-gradient(circle at 34% 50%, var(--split-l) 0%, color-mix(in oklab, var(--split-l) 60%, transparent) 22%, transparent 48%),
+    radial-gradient(circle at 66% 50%, var(--split-r) 0%, color-mix(in oklab, var(--split-r) 60%, transparent) 22%, transparent 48%),
+    radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--split-l), var(--split-r)) 0%, color-mix(in oklab, var(--split-l), var(--split-r)) 100%);
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0; transition: opacity calc(var(--ambient) * 1.2) var(--ease-breath);
+  animation: split-swirl 70s linear infinite paused;
+}
+html[data-effect='swirl'] .room-split::before { opacity: 1; animation-play-state: running; }
+@keyframes split-swirl { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.smoke { position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; opacity: 0;
+  transition: opacity calc(var(--ambient) * 1.4) var(--ease-breath); will-change: transform; }
+.smoke--l { animation: smoke-l 90s linear infinite paused; }
+.smoke--r { animation: smoke-r 110s linear infinite paused; }
+html[data-effect='swirl'] .smoke { opacity: 0.85; animation-play-state: running; }
+@keyframes smoke-l { from { transform: translate(-58%, -50%) rotate(0deg) scale(1.05); } to { transform: translate(-58%, -50%) rotate(360deg) scale(1.05); } }
+@keyframes smoke-r { from { transform: translate(-42%, -50%) rotate(0deg); } to { transform: translate(-42%, -50%) rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .room-split::before, .smoke { animation: none; } }
 
 /* Horizon: a thin ember line drawn across the room at the painting's own horizon, passing
    behind the peak (e.g. Red Peak, Blue Sea). It grows outward from the painting once lit.
@@ -407,6 +430,33 @@ html[data-effect='sealink'] :is(.sealink__mountains, .sealink__lights circle) { 
     calc(var(--sx) * -0.5rem) -0.55rem 2.6rem -0.6rem color-mix(in oklab, var(--lc) 28%, transparent);
 }
 @keyframes frame-light { from { opacity: 0.75; } to { opacity: 1; } }
+/* Phoenix: backlit, as if a lamp were hidden behind the canvas. Fire glows off the left
+   edge, water off the right, and the glow breathes slowly. */
+:is(.lit.is-lit, .work.is-lit)[data-effect='swirl'] [data-light='t'] img {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.18),
+    0 0.45rem 0.7rem rgb(0 0 0 / 0.35),
+    -1.6rem -0.4rem 4.5rem -0.2rem rgb(255 120 40 / 0.55),
+    1.6rem -0.4rem 4.5rem -0.2rem rgb(50 120 255 / 0.55),
+    0 -1.4rem 4rem -0.6rem rgb(255 230 200 / 0.3),
+    -0.6rem 0 9rem 1rem rgb(255 90 30 / 0.22),
+    0.6rem 0 9rem 1rem rgb(40 100 255 / 0.22);
+  animation: phoenix-glow 7s ease-in-out infinite alternate;
+}
+@keyframes phoenix-glow { from { filter: brightness(1); } to { filter: brightness(1.04) saturate(1.05); } }
+@media (prefers-reduced-motion: reduce) { :is(.lit, .work)[data-effect='swirl'] img { animation: none; } }
+/* Lit from straight above: the painting stands off the wall on every side, a soft contact
+   shadow all round, deepening toward the bottom edge. */
+:is(.lit.is-lit, .work.is-lit) [data-light='t'] img {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.18),
+    0 0 0.5rem rgb(0 0 0 / 0.22),
+    0 0 1.6rem 0.1rem rgb(0 0 0 / 0.16),
+    0 0.45rem 0.7rem rgb(0 0 0 / 0.4),
+    0 1.8rem 2.6rem -0.6rem rgb(0 0 0 / 0.45),
+    0 4.2rem 6rem -2rem rgb(0 0 8 / 0.6),
+    0 -0.6rem 2.6rem -0.6rem color-mix(in oklab, var(--lc) 28%, transparent);
+}
 @media (prefers-reduced-motion: reduce) { .frame__light { animation: none; } }
 
 /* Sketch: for The Face in Yellow. Pencil lines on the wall draw the rest of her that was
@@ -431,6 +481,102 @@ html[data-effect='sealink'] :is(.sealink__mountains, .sealink__lights circle) { 
 
 /* Leaf: for Unveiling Hidden Depths. A single gilded leaf, fallen from the vine in the
    painting, drifting down through the dark room, turning and catching the light. */
+/* Caustics: for Wrong Gravity. The way a gallery would hang it: a water-ripple light
+   washing slowly over the wall, as if the whole room were under the surface. Two layers
+   drift in different directions so the light keeps re-forming, the way it does underwater. */
+.room-caustics {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 1.2) var(--ease-breath);
+  -webkit-mask-image: radial-gradient(ellipse 62% 72% at 42% 40%, #000 0%, rgb(0 0 0 / 0.5) 50%, transparent 85%);
+          mask-image: radial-gradient(ellipse 62% 72% at 42% 40%, #000 0%, rgb(0 0 0 / 0.5) 50%, transparent 85%);
+}
+.caustic { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; mix-blend-mode: screen; will-change: transform;
+  animation-play-state: paused; }
+.caustic--a { opacity: 0.16; animation: caustic-a 34s ease-in-out infinite alternate; }
+.caustic--b { opacity: 0.12; animation: caustic-b 41s ease-in-out infinite alternate; }
+html[data-effect='caustics'] .room-caustics { opacity: 1; }
+html[data-effect='caustics'] .caustic { animation-play-state: running; }
+@keyframes caustic-a { from { transform: translate(-6%, -3%) scale(1.02); } to { transform: translate(6%, 4%) scale(1.08); } }
+@keyframes caustic-b { from { transform: translate(5%, 4%) scale(1.06) rotate(2deg); } to { transform: translate(-5%, -5%) scale(1.01) rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .caustic { animation: none; } }
+
+/* Swatch: for Red, Without Reason. How a gallery might hang it: the wall itself painted
+   with one broad, loose sweep of crimson and a lower band of ochre, brushed on as the
+   room lights, the same unnamed mood spilling off the page onto the wall. */
+.room-swatch {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 0.8) var(--ease-breath);
+}
+.room-swatch svg { width: 100%; height: 100%; opacity: 0.2; }
+.swatch__reveal { transform: translateX(-2000px); transition: transform 3.2s cubic-bezier(.5,0,.2,1) 0.4s; }
+html[data-effect='swatch'] .room-swatch { opacity: 1; }
+html[data-effect='swatch'] .swatch__reveal { transform: none; }
+@media (prefers-reduced-motion: reduce) { .swatch__reveal { transition: none; } }
+
+/* Shafts: for Jellyfish. Hung like an aquarium room: soft beams of light falling from the
+   surface, swaying a little and fading before they reach the floor. */
+.room-shafts {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 1.1) var(--ease-breath);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 88%);
+          mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 88%);
+}
+.shaft {
+  position: absolute; top: -12vh; left: var(--x); width: var(--w); height: 125vh;
+  background: linear-gradient(to bottom, rgb(185 235 255 / 0.5), rgb(120 200 240 / 0.12) 55%, transparent);
+  filter: blur(18px); mix-blend-mode: screen; opacity: calc(var(--o) * 0.6);
+  transform-origin: 50% 0; transform: rotate(var(--r));
+  animation: shaft-sway 9s ease-in-out var(--d) infinite alternate paused;
+}
+html[data-effect='shafts'] .room-shafts { opacity: 1; }
+html[data-effect='shafts'] .shaft { animation-play-state: running; }
+@keyframes shaft-sway {
+  from { transform: rotate(calc(var(--r) - 2deg)) scaleX(0.85); opacity: calc(var(--o) * 0.4); }
+  to { transform: rotate(calc(var(--r) + 2deg)) scaleX(1.1); opacity: calc(var(--o) * 0.75); }
+}
+@media (prefers-reduced-motion: reduce) { .shaft { animation: none; } }
+
+/* Current: for Proof of Patience. Fine pen lines in the drawing's red and violet ink,
+   flowing slowly upward like the slipstream the calf rides in. */
+.room-current {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 1.1) var(--ease-breath);
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 20%, transparent 85%);
+          mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 20%, transparent 85%);
+}
+.room-current svg { width: 100%; height: 100%; opacity: 0.16; }
+.room-current path {
+  fill: none; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 180 120;
+  animation: current-flow var(--dur) linear var(--dl) infinite paused;
+}
+html[data-effect='current'] .room-current { opacity: 1; }
+html[data-effect='current'] .room-current path { animation-play-state: running; }
+@keyframes current-flow { to { stroke-dashoffset: -900; } }
+@media (prefers-reduced-motion: reduce) { .room-current path { animation: none; } }
+
+/* Atlas: for Wrong Atlas. A star chart drawn the wrong way up: faint gold rings and
+   meridians arching overhead like an upside-down world, turning very slowly, and one small
+   constellation shaped like a fish, the sea pinned into the sky. */
+.room-atlas {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 1.1) var(--ease-breath);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.7) 55%, transparent 95%);
+          mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.7) 55%, transparent 95%);
+}
+.room-atlas svg { width: 100%; height: 100%; }
+.atlas__grid { transform-origin: 800px -520px; animation: atlas-turn 60s ease-in-out infinite alternate paused; }
+.atlas__rings, .atlas__spokes { fill: none; stroke: #e7b768; stroke-width: 0.8; opacity: 0.13; }
+.atlas__spokes { stroke-dasharray: 2 7; opacity: 0.16; }
+.atlas__labels { fill: #e7b768; opacity: 0.22; font: 11px/1 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.08em; }
+.atlas__links { stroke: #f3d9a4; stroke-width: 0.7; opacity: 0.22; }
+.atlas__stars circle { fill: #fff1d2; filter: drop-shadow(0 0 4px #ffd27a);
+  animation: atlas-star 4.5s ease-in-out var(--d) infinite alternate paused; }
+html[data-effect='atlas'] .room-atlas { opacity: 1; }
+html[data-effect='atlas'] :is(.atlas__grid, .atlas__stars circle) { animation-play-state: running; }
+@keyframes atlas-turn { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes atlas-star { from { opacity: 0.35; } to { opacity: 0.95; } }
+@media (prefers-reduced-motion: reduce) { .atlas__grid, .atlas__stars circle { animation: none; } }
+
 .room-leaf {
   position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
   opacity: 0; transition: opacity calc(var(--ambient) * 0.8) var(--ease-breath);
@@ -503,6 +649,12 @@ html[data-effect='mosaic'] .mosaic__face { animation: face-draw 9s cubic-bezier(
 
 /* Flags: for Prayer Flags. Strings of prayer flags across the dark, worn soft by the
    weather, each one moving on its own in the wind. */
+.room-bricks {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 0.8) var(--ease-breath);
+}
+.room-bricks svg { width: 100%; height: 100%; opacity: 0.22; mix-blend-mode: overlay; }
+html[data-effect='bricks'] .room-bricks { opacity: 1; }
 .room-flags {
   position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
   opacity: 0; transition: opacity calc(var(--ambient) * 0.8) var(--ease-breath);
@@ -1005,6 +1157,7 @@ html:not(.js) .work__frame img { filter: none; }
 .work__note .coda { margin-top: 2.2rem; padding-left: 1.2rem; border-left: 1px solid color-mix(in oklab, var(--glow) 60%, transparent); }
 .coda__lines { font-family: var(--display); font-style: italic; font-size: var(--step-3); line-height: 1.15; white-space: pre-line; color: var(--paper); margin: 0; }
 .coda__after { font-family: var(--mono, 'IBM Plex Mono', monospace); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 1.2rem 0 0; }
+.coda__note { font-family: var(--display); font-style: italic; font-size: var(--step-0); line-height: 1.6; color: color-mix(in oklab, var(--paper) 82%, transparent); margin: 1.6rem 0 0; max-width: 36rem; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 /* Every painting's text is justified, prose and verse alike (wrapped verse lines too). */
 .work__note .prose, .work__note .verse { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
 .work__note .verse { font-size: var(--step-0); }

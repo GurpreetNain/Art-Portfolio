@@ -138,7 +138,7 @@ const swatches = work.swatches?.length ? work.swatches : p.swatches;
         {work.note && (verse ? <p class="verse">{work.note}</p> : paragraphs.map((t) => <p class="prose">{t}</p>))}
         {work.coda && (
           <div class="coda">
-            {work.coda.split(/\n\s*\n/).map((t, i) => <p class={i ? 'coda__after' : 'coda__lines'}>{t}</p>)}
+            {work.coda.split(/\n\s*\n/).map((t, i) => <p class={['coda__lines', 'coda__after'][i] ?? 'coda__note'}>{t}</p>)}
           </div>
         )}
         {work.related_substack_url && (
