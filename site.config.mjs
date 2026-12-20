@@ -18,7 +18,7 @@ export default {
   url: 'https://gurpreetnain.com',
 
   // Where people can find you. Leave email empty ('') to hide it.
-  email: '',
+  email: 'skinmosiac@gmail.com',
   instagram: 'theskinmosaic',
   substack: 'https://gurpreetnain.substack.com',
 

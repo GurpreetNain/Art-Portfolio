@@ -788,6 +788,94 @@ html[data-effect='dusk'] .room-dusk { opacity: 1; }
 html[data-effect='dusk'] :is(.dusk__sky, .dusk__road, .dusk__wash i) { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) { .dusk__sky, .dusk__road, .dusk__wash i { animation: none; } .dusk__wash i:nth-child(1) { opacity: 1; } }
 
+/* Afterimage: for Afterimage. The figure's afterimage on the wall, the way a bright shape
+   lingers in the eye after you look away: the gold turned to its opposite, soft violet,
+   smeared and drifting, losing its edges as it fades. Only the stool stays exact. */
+.room-after {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 1.1) var(--ease-breath);
+}
+.after__ghost { position: absolute; right: 8vw; top: 8vh; width: min(21vw, 44vh); aspect-ratio: 574 / 788;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 96%);
+          mask-image: linear-gradient(to bottom, #000 55%, transparent 96%); }
+.after__ghost img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.after__body { opacity: 0; animation: after-fade 20s ease-in-out 1.5s infinite paused; }
+.after__stool { opacity: 0; animation: after-stool 20s ease-in-out 1.5s infinite paused; }
+@keyframes after-fade {
+  0% { opacity: 0; transform: translateX(-10px); filter: blur(1px); }
+  14% { opacity: 0.22; transform: translateX(0); filter: blur(1px); }
+  45% { opacity: 0.17; filter: blur(3px); }
+  80% { opacity: 0; transform: translateX(28px); filter: blur(10px); }
+  100% { opacity: 0; transform: translateX(26px); }
+}
+@keyframes after-stool { 0% { opacity: 0; } 14% { opacity: 0.34; } 82% { opacity: 0.3; } 96%, 100% { opacity: 0; } }
+html[data-effect='after'] .room-after { opacity: 1; }
+html[data-effect='after'] :is(.after__body, .after__stool) { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) {
+  .after__body { animation: none; opacity: 0.17; } .after__stool { animation: none; opacity: 0.3; }
+}
+
+/* Stable: for Brushstrokes of Equine Emotion. Late light through the gaps in a stable's
+   boards, warm bars slanting across the blue wall the way it falls across the horse's face,
+   with dust turning slowly in it. The light dims and returns as if clouds were passing. */
+.room-stable {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 1.1) var(--ease-breath);
+  -webkit-mask-image: linear-gradient(160deg, #000 0%, rgb(0 0 0 / 0.75) 35%, transparent 78%);
+          mask-image: linear-gradient(160deg, #000 0%, rgb(0 0 0 / 0.75) 35%, transparent 78%);
+}
+.stable__slats {
+  position: absolute; inset: -40% -30%; transform: rotate(-28deg); mix-blend-mode: screen; filter: blur(10px);
+  background: repeating-linear-gradient(90deg,
+    transparent 0 5.5vw, rgb(255 176 96 / 0.16) 6.5vw 8.2vw, transparent 9.2vw 11vw,
+    rgb(255 196 120 / 0.1) 11.6vw 12.4vw, transparent 13vw 19vw);
+  animation: stable-cloud 22s ease-in-out infinite paused;
+}
+@keyframes stable-cloud { 0%, 100% { opacity: 1; } 40% { opacity: 0.55; } 60% { opacity: 0.9; } 78% { opacity: 0.45; } }
+.stable__motes i {
+  position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%;
+  background: rgb(255 214 160); box-shadow: 0 0 6px 1px rgb(255 190 120 / 0.6); filter: blur(0.6px); opacity: 0;
+  animation: stable-mote var(--dur) ease-in-out var(--d) infinite paused;
+}
+@keyframes stable-mote {
+  0% { opacity: 0; transform: translate(0, 0); }
+  25% { opacity: 0.55; }
+  50% { opacity: 0.2; }
+  75% { opacity: 0.5; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+html[data-effect='stable'] .room-stable { opacity: 1; }
+html[data-effect='stable'] :is(.stable__slats, .stable__motes i) { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .stable__slats { animation: none; } .stable__motes i { animation: none; opacity: 0.35; } }
+
+/* Window: for From My Window. The real view from the same window, at night: the arched
+   grille, the towers, the lamp and candle in the glass. The painting is the view by day;
+   behind it, one by one, the windows in the towers light up for the evening. */
+.room-window {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 1.4) var(--ease-breath);
+  -webkit-mask-image: radial-gradient(ellipse 48% 44% at 66% 50%, #000 35%, transparent 100%);
+          mask-image: radial-gradient(ellipse 48% 44% at 66% 50%, #000 35%, transparent 100%);
+}
+.window__view { position: absolute; left: 78%; top: 50%; translate: -50% -50%;
+  width: min(92vw, 92vh * 848 / 476); aspect-ratio: 848 / 476; }
+.window__view img { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(1px) brightness(0.6) saturate(0.95); }
+.window__lights i {
+  position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 1px;
+  background: rgb(var(--c)); box-shadow: 0 0 6px 2px rgb(var(--c) / 0.55); opacity: 0;
+  animation: window-on var(--dur) ease-in-out var(--d) infinite paused;
+}
+@keyframes window-on { 0%, 18% { opacity: 0; } 30%, 70% { opacity: 0.85; } 82%, 100% { opacity: 0; } }
+.window__flame { position: absolute; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 200 120 / 0.55), rgb(255 170 80 / 0.18) 55%, transparent);
+  animation: window-flicker 3.4s ease-in-out infinite paused; }
+.window__flame--lamp { left: 40%; top: 72%; width: 26%; height: 40%; }
+.window__flame--candle { left: 62%; top: 66%; width: 18%; height: 30%; animation-duration: 2.3s; animation-delay: -0.8s; }
+@keyframes window-flicker { 0%, 100% { opacity: 0.75; } 22% { opacity: 1; } 41% { opacity: 0.6; } 58% { opacity: 0.95; } 77% { opacity: 0.7; } }
+html[data-effect='window'] .room-window { opacity: 0.6; }
+html[data-effect='window'] :is(.window__lights i, .window__flame) { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .window__lights i { animation: none; opacity: 0.6; } .window__flame { animation: none; } }
+
 .room-leaf {
   position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
   opacity: 0; transition: opacity calc(var(--ambient) * 0.8) var(--ease-breath);
@@ -1433,7 +1521,16 @@ html:not(.js) .work__frame img { filter: none; }
   padding: 16svh var(--gutter);
   overflow: clip; /* keep the lamp's glow inside the section */
 }
-.ending__inner { position: relative; width: min(100%, 46rem); isolation: isolate; }
+.ending__inner { position: relative; width: min(100%, 46rem); isolation: isolate; display: grid; gap: 3.5rem; }
+/* the window I paint at, beside the line: dark until the lamp comes on */
+.ending__window { margin: 0; width: min(100%, 20rem, calc(66svh * 9 / 16)); }
+.ending__window img { display: block; width: 100%; height: auto; border-radius: 1px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), 0 1.4rem 3rem -0.8rem rgb(0 0 0 / 0.7), 0 0 5rem 0.5rem color-mix(in oklab, var(--glow) 14%, transparent); }
+.ending__window figcaption { margin-top: 1rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+@media (min-width: 62rem) {
+  .ending__inner { width: auto; max-width: 100%; grid-template-columns: min(20rem, calc(66svh * 9 / 16)) minmax(0, 42rem); gap: clamp(2.5rem, 4vw, 4.5rem); align-items: center; justify-content: center; }
+  .ending__window { width: 100%; }
+}
 .ending__ember { position: relative; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--glow); box-shadow: 0 0 2.5rem 0.9rem color-mix(in oklab, var(--glow) 40%, transparent); margin: 0 0 3.2rem 0.1rem; animation: ember 5s var(--ease-breath) infinite; }
 @keyframes ember { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 .ending blockquote { position: relative; margin: 0; padding-left: clamp(1.1rem, 0.8rem + 1.2vw, 1.8rem); }
@@ -1463,16 +1560,20 @@ html:not(.js) .work__frame img { filter: none; }
 .js .ending blockquote::before { transform: scaleY(0); transition: transform 2.2s var(--ease-breath) 0.5s; }
 .js .ending .word { opacity: 0.1; filter: blur(3px); transition: opacity 1.1s var(--ease-breath), filter 1.1s var(--ease-breath); transition-delay: calc(0.6s + var(--i) * 55ms); }
 .js .ending cite, .js .ending__ways { opacity: 0; transition: opacity 1.4s var(--ease-breath) 2.6s; }
+.js .ending__window img { filter: brightness(0.18) saturate(0.6); transition: filter 3.2s var(--ease-breath) 0.3s; }
+.js .ending__window figcaption { opacity: 0; transition: opacity 1.4s var(--ease-breath) 2.6s; }
 
 .ending.is-lit .ending__lamp { opacity: 1; transform: none; }
 .ending.is-lit .ending__ember { transform: none; filter: none; box-shadow: 0 0 2.5rem 0.9rem color-mix(in oklab, var(--glow) 40%, transparent); animation: lamp-flicker 0.7s steps(1) 0.1s, ember 5s var(--ease-breath) 1s infinite; }
 .ending.is-lit blockquote::before { transform: none; }
 .ending.is-lit .word { opacity: 1; filter: none; }
 .ending.is-lit cite, .ending.is-lit .ending__ways { opacity: 1; }
+.ending.is-lit .ending__window img { filter: none; }
+.ending.is-lit .ending__window figcaption { opacity: 1; }
 @keyframes lamp-flicker { 0% { opacity: 0.4; } 18% { opacity: 1; } 30% { opacity: 0.55; } 45% { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .ending__lamp, .js .ending__ember, .js .ending blockquote::before, .js .ending .word, .js .ending cite, .js .ending__ways {
+  .js .ending__lamp, .js .ending__ember, .js .ending blockquote::before, .js .ending .word, .js .ending cite, .js .ending__ways, .js .ending__window img, .js .ending__window figcaption {
     opacity: 1; transform: none; filter: none; transition: none; animation: none;
   }
 }

@@ -127,7 +127,8 @@
           "file": "the-ridge--room.jpg",
           "caption": "By lamplight",
           "alt": "The ridge painting behind a lit lamp and a candle, at night."
-        }
+        },
+      {"file": "the-ridge--bedside.jpg", "caption": "Beside the lamp", "alt": "The ridge painting propped among satin pillows in a dark room, a pleated lamp glowing beside it and a bar of evening light falling on the wall above."}
       ],
       "studio_video": "the-ridge.mp4",
       "effect": "sunrise"
@@ -658,17 +659,19 @@
       "studio_video": ""
     },
     {
-      "slug": "gold-sitting",
-      "title": "Gold, Sitting",
+      "slug": "afterimage",
+      "title": "Afterimage",
       "year": "",
       "medium": "",
       "dimensions": "",
       "series": "illusions",
-      "note": "A figure sitting alone, dissolving into gold. Stillness can look like doing nothing. I think it’s the bravest kind of rest: sitting with yourself long enough for the light to find you.",
+      "note": "You never remember a moment the way it looked. You remember the way it leaned on you.\n\nBy the time the eye tries to hand it over to memory, the edges are already gone: gold smeared past the shoulder, pink creeping into grey, the body giving a little ground to the air behind it. Only the stool stays stubbornly exact. Everything else is just perception doing what it does best: blurring the lines between what is felt and what is seen.\n\nI don't trust clean outlines anymore. Nothing true has them.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
-      "image": "gold-sitting.jpg",
+      "image": "afterimage.jpg",
+    "effect": "after",
+    "light": {"from": "tl", "color": "#ffd76a"},
       "alt": "A figure smeared in thick, glossy yellow and gold sits on a small black stool, dissolving into a lavender and dusty-pink ground.",
       "more_images": [],
       "studio_video": ""
@@ -680,11 +683,13 @@
       "medium": "",
       "dimensions": "",
       "series": "illusions",
-      "note": "Colors splash, a horse takes flight,\nChaos and freedom, a canvas so bright.\nEmotion’s mane, eyes that gleam,\nIn artful silence, dreams find their dream.",
+      "note": "Everyone paints horses running. Manes in the wind, hooves off the ground, a kind of freedom you could sell on a poster. I wanted the other horse. The one standing in the rain with its head down, after.\n\nI read once that a horse can see almost all the way around itself, nearly a full circle, except for one small blind spot: right in front of its own face. The thing closest to it is the one thing it can't see.\n\nI think about that more than I should.\n\nSo I gave it one eye, open, looking off to the side at everything else, and let the blue run down over the rest until I couldn't tell where the horse ended and the weather began. It isn't sad. It's quiet, the way only big animals are quiet, like they're carrying something and have decided not to make it your problem.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
       "image": "brushstrokes-of-equine-emotion.jpg",
+    "effect": "stable",
+    "light": {"from": "tl", "color": "#ffb878"},
       "alt": "A horse’s long face fills the page, drawn in dark lines over washes of blue, rust and cream, one dark eye looking out.",
       "more_images": [],
       "studio_video": ""
@@ -696,19 +701,22 @@
       "medium": "",
       "dimensions": "",
       "series": "illusions",
-      "note": "The view from my window: buildings stacked like sentences, rooftops in yellow and teal, a slice of the city that never stops talking. I painted it on a day I couldn’t go out, which is how most of my faraway places get painted too.",
+      "note": "I came to this city two years ago, and for most of that time I hated it.\n\nIt was too loud, too wet, too fast, too crowded on the trains and too expensive for the size of its rooms. I used to say Mumbai was just a place I happened to be living in. Looking back, I don't think I hated Mumbai at all. I just hadn't met it yet. We'd been sharing the same streets for months like strangers in a lift, both watching the numbers, neither one saying hello.\n\nThe funny thing is, I'd been in love with a version of this city long before I arrived. I must have watched Wake Up Sid more times than I can count. Not for Sid. For Aisha: the girl who comes from somewhere else, rents a small empty flat with a window full of rooftops, and slowly, stubbornly, lets the city and the people who wander in make it hers. I wanted that. Not the film. The feeling.\n\nAnd then, without any announcement, I got it.\n\nI have a flat now. Small, warm in the evenings, mine. I have a window that looks out over rooftops and water tanks and towers that turn yellow at the same hour every evening, almost exactly the view I used to pause the film on. My friends come over, argue about where the lamp should go, and leave things behind that end up staying. The desk by the window has become the place where I paint. Some nights I sit there with the lights low and the city humming below, and I can't quite believe I'm the one living this.\n\nThis painting is that view, copied on a day I couldn't go out. I propped the sketchbook on the sill, paint drying on the back of my hand, the way you'd copy out a letter you want to keep.\n\nSo this is my column, Mumbai, two years late. I'm sorry I judged you by your traffic. You were never the noise. You were the thing underneath it, waiting for me to slow down long enough to notice.\n\nI met you properly. And it turns out I live here.",
       "related_substack_url": "",
       "available": "",
       "featured": false,
       "more_heading": ["Where it was painted", "The view it came from"],
       "image": "from-my-window.jpg",
+    "effect": "window",
+    "light": {"from": "tl", "color": "#ffc27a"},
       "alt": "A sketchbook painting of a city view: tall yellow towers under a teal sky, green trees, and grey rooftops with dark water tanks below.",
       "more_images": [
         {
           "file": "from-my-window--room.jpg",
           "caption": "At the window",
           "alt": "The sketchbook propped on a window sill in front of the real view: towers and rooftops seen through window grilles."
-        }
+        },
+      {"file": "from-my-window--hand.jpg", "caption": "Paint still drying", "alt": "A paint-smeared hand held up at the window sill beside the sketchbook painting, the real rooftops and towers behind the window grille."}
       ],
       "studio_video": ""
     },

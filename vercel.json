@@ -35,6 +35,16 @@
   ],
   "redirects": [
     {
+      "source": "/work/gold-sitting",
+      "destination": "/work/afterimage/",
+      "permanent": true
+    },
+    {
+      "source": "/work/gold-sitting/",
+      "destination": "/work/afterimage/",
+      "permanent": true
+    },
+    {
       "source": "/work/the-sky-is-a-sea",
       "destination": "/work/wrong-atlas/",
       "permanent": true
