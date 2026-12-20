@@ -529,6 +529,10 @@ const dusk = (() => {
         <span class="window__flame window__flame--candle"></span>
       </div>
     </div>
+    <div class="room-roof" aria-hidden="true">
+      <i class="roof__sky"></i>
+      <i class="roof__downstairs"></i>
+    </div>
     <div class="room-leaf" aria-hidden="true">
       <div class="leaf-fall">
         <div class="leaf-sway">
@@ -759,6 +763,21 @@ const dusk = (() => {
       <slot />
     </main>
     <Footer />
+    <a href="#top" class="to-top" aria-label="Back to the top">To the top <span aria-hidden="true">&uarr;</span></a>
+    <script>
+      // Show "To the top" once the visitor has scrolled down a screen, and glide back up.
+      const btn = document.querySelector<HTMLAnchorElement>('.to-top');
+      if (btn) {
+        const update = () => btn.classList.toggle('is-shown', scrollY > innerHeight * 0.9);
+        addEventListener('scroll', update, { passive: true });
+        update();
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+        });
+      }
+    </script>
     <slot name="after" />
     <script>
       import '../scripts/ambience.ts';
