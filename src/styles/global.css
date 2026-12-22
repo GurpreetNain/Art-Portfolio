@@ -922,6 +922,96 @@ html[data-effect='roof'] .room-roof { opacity: 1; }
 html[data-effect='roof'] :is(.roof__sky, .roof__downstairs) { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) { .pigeon--flies svg, .roof__sky, .roof__downstairs { animation: none; } .roofwires path { transition: none; } }
 
+/* Still: for Still Life with Bottles. The people the painting leaves out. A candle burns low
+   in the room, and on the wall around the painting the guests are there only as shadows:
+   heads, shoulders, a glass raised. They sway with the flame, then leave one by one, until
+   the painting is alone with the light they left behind. Then the evening begins again. */
+.room-still {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 1.2) var(--ease-breath);
+}
+.still__candle { position: absolute; left: 50%; bottom: -30vh; width: 120vw; height: 95vh; translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(255 176 96 / 0.2), rgb(255 150 70 / 0.07) 55%, transparent);
+  animation: still-flame 2.8s ease-in-out infinite paused; }
+@keyframes still-flame { 0%, 100% { opacity: 0.85; } 20% { opacity: 1; } 45% { opacity: 0.7; } 63% { opacity: 0.95; } 81% { opacity: 0.78; } }
+.still__guests { position: absolute; inset: 0; filter: blur(9px); }
+.guest { position: absolute; bottom: -6vh; height: var(--h); width: auto; color: #050302; fill: #050302;
+  transform-origin: 50% 100%; transform: scaleX(var(--flip, 1)) skewX(var(--tilt));
+  opacity: 0; animation: still-guest 28s ease-in-out var(--dl) infinite paused, still-sway 3.1s ease-in-out infinite paused; }
+@keyframes still-guest { 0% { opacity: 0; } 12%, 58% { opacity: 0.55; } 74%, 100% { opacity: 0; } }
+@keyframes still-sway {
+  0%, 100% { transform: scaleX(var(--flip, 1)) skewX(var(--tilt)) scaleY(1); }
+  30% { transform: scaleX(var(--flip, 1)) skewX(calc(var(--tilt) + 1.6deg)) scaleY(1.025); }
+  65% { transform: scaleX(var(--flip, 1)) skewX(calc(var(--tilt) - 1.2deg)) scaleY(0.985); }
+}
+html[data-effect='still'] .room-still { opacity: 1; }
+html[data-effect='still'] :is(.still__candle, .guest) { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .still__candle, .guest { animation: none; } .guest { opacity: 0.4; } }
+
+/* Where the River Rests: Room V, Illusions. River or field? The painting's bands carry out
+   across the wall and slowly change their minds: flowing water stills, lies down and becomes
+   rolling hills with a lone tree, then loosens back into water. Birds circle, undecided. */
+.room-riverfield {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 1.1) var(--ease-breath);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 34%, #000 80%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 6%, #000 34%, #000 80%, transparent 100%);
+}
+.room-riverfield svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.16; }
+.room-riverfield .rf__birds { -webkit-mask: none; }
+.rf__water { animation: rf-water 32s ease-in-out infinite paused; }
+.rf__field { animation: rf-field 32s ease-in-out infinite paused; }
+.rf__water path { animation: rf-flow var(--dur) ease-in-out var(--dl) infinite alternate paused; }
+@keyframes rf-water { 0%, 34%, 100% { opacity: 1; filter: blur(0); } 50%, 84% { opacity: 0; filter: blur(6px); } }
+@keyframes rf-field { 0%, 34%, 100% { opacity: 0; filter: blur(6px); } 50%, 84% { opacity: 0.85; filter: blur(0); } }
+@keyframes rf-flow { from { transform: translateX(-90px); } to { transform: translateX(90px); } }
+.rf__birds path { transform-box: fill-box; offset-path: none;
+  transform: translate(var(--bx), var(--by));
+  animation: rf-bird var(--bd) ease-in-out var(--bdl) infinite paused; }
+@keyframes rf-bird {
+  0%, 100% { transform: translate(var(--bx), var(--by)) scaleY(1); }
+  25% { transform: translate(calc(var(--bx) + 60px), calc(var(--by) - 26px)) scaleY(0.6); }
+  50% { transform: translate(calc(var(--bx) + 10px), calc(var(--by) - 44px)) scaleY(1); }
+  75% { transform: translate(calc(var(--bx) - 50px), calc(var(--by) - 18px)) scaleY(0.7); }
+}
+html[data-effect='riverfield'] .room-riverfield { opacity: 1; }
+html[data-effect='riverfield'] :is(.rf__water, .rf__field, .rf__water path, .rf__birds path) { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .rf__water, .rf__field, .rf__water path, .rf__birds path { animation: none; } .rf__field { opacity: 0.4; } }
+
+/* Divine: Room V, Illusions. A temple morning on the wall: marigold petals drifting down
+   as if offered from somewhere above, one thread of incense rising, and a diya's glow
+   low in the room. Kept to the wall either side of the painting. */
+.room-marigold {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity calc(var(--ambient) * 1.1) var(--ease-breath);
+}
+.mg__diya { position: absolute; left: -10vw; bottom: -18vh; width: 60vw; height: 60vh;
+  background: radial-gradient(ellipse at center, rgb(255 150 50 / 0.16), rgb(255 110 30 / 0.06) 40%, transparent 70%);
+  animation: mg-diya 3.4s ease-in-out infinite alternate paused; }
+@keyframes mg-diya { from { opacity: 0.7; transform: scale(0.98); } to { opacity: 1; transform: scale(1.03); } }
+.mg__smoke { position: absolute; left: 4vw; bottom: 0; height: 92vh; width: 12vw; opacity: 0.09;
+  -webkit-mask-image: linear-gradient(to top, transparent 2%, #000 22%, #000 55%, transparent 95%);
+          mask-image: linear-gradient(to top, transparent 2%, #000 22%, #000 55%, transparent 95%);
+  animation: mg-smoke 9s ease-in-out infinite alternate paused; }
+@keyframes mg-smoke { from { transform: translateX(-8px) skewX(-2deg); } to { transform: translateX(10px) skewX(2deg); } }
+.mg__petal { position: absolute; top: -6vh; left: var(--x); width: var(--s); height: calc(var(--s) * 1.25);
+  animation: mg-fall var(--dur) linear var(--dl) infinite paused; }
+.mg__petal b { display: block; width: 100%; height: 100%; border-radius: 55% 55% 45% 45% / 70% 70% 30% 30%;
+  background: radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--c) 70%, #5a1a00), var(--c) 55%, color-mix(in srgb, var(--c) 70%, #fff3c0));
+  opacity: 0.55; filter: blur(0.4px);
+  animation: mg-flip var(--flip) ease-in-out infinite alternate paused; }
+@keyframes mg-fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  50% { transform: translate(var(--sway), 55vh) rotate(calc(var(--spin) / 2)); }
+  88% { opacity: 1; }
+  100% { transform: translate(calc(var(--sway) * -0.4), 112vh) rotate(var(--spin)); opacity: 0; }
+}
+@keyframes mg-flip { from { transform: rotateX(0deg) rotateY(10deg); } to { transform: rotateX(70deg) rotateY(-40deg); } }
+html[data-effect='marigold'] .room-marigold { opacity: 1; }
+html[data-effect='marigold'] :is(.mg__diya, .mg__smoke, .mg__petal, .mg__petal b) { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .mg__diya, .mg__smoke, .mg__petal, .mg__petal b { animation: none; } .mg__petal { top: calc(var(--s) * 4vh / 10px); } }
+
 .room-leaf {
   position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
   opacity: 0; transition: opacity calc(var(--ambient) * 0.8) var(--ease-breath);
